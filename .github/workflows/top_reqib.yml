@@ -1,0 +1,54 @@
+name: sabah-top-reqib
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+    - cron: "30 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Playwright qurasdir
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Skan (yalniz yeni blok lazimdirsa)
+        run: |
+          python -u sabah_top_reqib.py --auto --block 4 --top 3 --next 3 2>&1 | tee log.txt
+
+      - name: CSV-ni JSON-a cevir
+        run: |
+          python make_json.py
+
+      - name: Bitmis oyunlarin neticesini yenile
+        run: |
+          python -u update_results.py 2>&1 | tee -a log.txt
+
+      - name: Neticeni repoya yaz
+        if: always()
+        run: |
+          mkdir -p results
+          mv top_reqib_*.csv results/ || true
+          mv log.txt results/ || true
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add results docs
+          git diff --cached --quiet || git commit -m "results"
+          git pull --rebase origin main || true
+          git push || true
