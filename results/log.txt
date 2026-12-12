@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-14 hele bitmeyib.
-Yoxlanacaq setir: 299
-[diaq] https://www.flashscore.com/match/football/frosinone-pfo9H1Wp/udinese-rXw8YKDE/?mid=f1eBYCTF
-   wrapper='2-3' status='Finished' start='11.12.2026 23:45'
-   -> {'start_time': '23:45', 'status': 'Finished', 'ft': '2-3', 'ht': '1-2', 'done': True}
-[diaq] https://www.flashscore.com/match/football/al-malaab-el-libby-OOYijqVT/olympic-azzaweya-OSrIbTOD/?mid=MyJqN3zH
-   wrapper='1-0' status='Finished' start='11.12.2026 17:30'
-   -> {'start_time': '17:30', 'status': 'Finished', 'ft': '1-0', 'ht': '1-0', 'done': True}
-[diaq] https://www.flashscore.com/match/football/den-bosch-4IzxgrNP/roda-6FRTNZ8p/?mid=ImKbzhtI
-   wrapper='3-0' status='Finished' start='11.12.2026 23:00'
-   -> {'start_time': '23:00', 'status': 'Finished', 'ft': '3-0', 'ht': '2-0', 'done': True}
-Bitmis oyun neticesi tapildi: 32 / 200 sehife. Yenilenen fayl: 2
+Yoxlanacaq setir: 79
+[diaq] https://www.flashscore.com/match/football/club-colonial-0dgkOuls/club-peleen-08OM0e6M/?mid=niYZOFJ8
+   wrapper='-' status='FRO - Final result only.' start='12.12.2026 04:00'
+   -> {'start_time': '04:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/garden-stars-hUTlwBkC/green-city-d2ztuXKa/?mid=tCQSXK7t
+   wrapper='-' status='FRO - Final result only.' start='12.12.2026 04:00'
+   -> {'start_time': '04:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/caiquetio-YPqyqRQC/la-fama-8G4cEV0e/?mid=xMSSWHHi
+   wrapper='-' status='FRO - Final result only.' start='12.12.2026 04:30'
+   -> {'start_time': '04:30', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+Bitmis oyun neticesi tapildi: 0 / 73 sehife. Yenilenen fayl: 1
