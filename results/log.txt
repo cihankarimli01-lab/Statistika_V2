@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-14 hele bitmeyib.
-Yoxlanacaq setir: 306
+Yoxlanacaq setir: 304
 [diaq] https://www.flashscore.com/match/football/daurama-WYaMDM5N/jigawa-golden-stars-8EU3qBA1/?mid=COzjaWzG
-   wrapper='-' status='FRO - Final result only.' start='13.12.2026 19:00'
-   -> {'start_time': '19:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/assaut-ncfALGL5/rc-lorrain-dA8cGt1N/?mid=jmNDHXBr
-   wrapper='2-0' status='Finished' start='12.12.2026 23:30'
-   -> {'start_time': '23:30', 'status': 'Finished', 'ft': '2-0', 'ht': '1-0', 'done': True}
-[diaq] https://www.flashscore.com/match/football/podbrezova-Sn4l54n2/zilina-8tSMqaer/?mid=QDeXDWd2
-   wrapper='0-2' status='Finished' start='12.12.2026 21:00'
-   -> {'start_time': '21:00', 'status': 'Finished', 'ft': '0-2', 'ht': '0-0', 'done': True}
-Bitmis oyun neticesi tapildi: 39 / 200 sehife. Yenilenen fayl: 2
+   wrapper='2-0' status='Finished' start='13.12.2026 19:00'
+   -> {'start_time': '19:00', 'status': 'Finished', 'ft': '2-0', 'ht': '', 'done': True}
+[diaq] https://www.flashscore.com/match/football/amfiali-6DkPlQS1/ethnikos-piraeus-QV8ZL7Kn/?mid=AubWSJv3
+   wrapper='0-2' status='Finished' start='13.12.2026 17:00'
+   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '0-2', 'ht': '0-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/lion-city-sailors-lhogxSic/tanjong-pagar-M9KTtGwh/?mid=futz1NAE
+   wrapper='4-1' status='Finished' start='13.12.2026 15:30'
+   -> {'start_time': '15:30', 'status': 'Finished', 'ft': '4-1', 'ht': '2-0', 'done': True}
+Bitmis oyun neticesi tapildi: 194 / 200 sehife. Yenilenen fayl: 2
