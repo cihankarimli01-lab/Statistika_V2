@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-14 hele bitmeyib.
-Yoxlanacaq setir: 528
-[diaq] https://www.flashscore.com/match/football/la-calamine-vRJ6vw3L/ostiches-l4Sks04r/?mid=bHhbb0CG
-   wrapper='2-2' status='Finished' start='12.12.2026 22:30'
-   -> {'start_time': '22:30', 'status': 'Finished', 'ft': '2-2', 'ht': '1-1', 'done': True}
-[diaq] https://www.flashscore.com/match/football/airdrieonians-KWzLBhEq/montrose-vinuwjSQ/?mid=ptFDGyFl
-   wrapper='0-1' status='Finished' start='12.12.2026 19:00'
-   -> {'start_time': '19:00', 'status': 'Finished', 'ft': '0-1', 'ht': '0-0', 'done': True}
-[diaq] https://www.flashscore.com/match/football/mufulira-wanderers-86p2Mfs4/nkwazi-UFobNzSc/?mid=WffXMFm1
-   wrapper='2-0' status='Finished' start='12.12.2026 17:00'
-   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '2-0', 'ht': '0-0', 'done': True}
-Bitmis oyun neticesi tapildi: 195 / 200 sehife. Yenilenen fayl: 1
+Yoxlanacaq setir: 306
+[diaq] https://www.flashscore.com/match/football/daurama-WYaMDM5N/jigawa-golden-stars-8EU3qBA1/?mid=COzjaWzG
+   wrapper='-' status='FRO - Final result only.' start='13.12.2026 19:00'
+   -> {'start_time': '19:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/assaut-ncfALGL5/rc-lorrain-dA8cGt1N/?mid=jmNDHXBr
+   wrapper='2-0' status='Finished' start='12.12.2026 23:30'
+   -> {'start_time': '23:30', 'status': 'Finished', 'ft': '2-0', 'ht': '1-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/podbrezova-Sn4l54n2/zilina-8tSMqaer/?mid=QDeXDWd2
+   wrapper='0-2' status='Finished' start='12.12.2026 21:00'
+   -> {'start_time': '21:00', 'status': 'Finished', 'ft': '0-2', 'ht': '0-0', 'done': True}
+Bitmis oyun neticesi tapildi: 39 / 200 sehife. Yenilenen fayl: 2
