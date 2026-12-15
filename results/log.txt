@@ -1,6 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-18 hele bitmeyib.
-Yoxlanacaq setir: 1
-[diaq] https://www.flashscore.com/match/football/greenbay-hoppers-MTtDQwKN/potters-fc-QXEFpjPc/?mid=rNsBFwhC
-   wrapper='2-2' status='Finished' start='15.12.2026 03:00'
-   -> {'start_time': '03:00', 'status': 'Finished', 'ft': '2-2', 'ht': '1-0', 'done': True}
-Bitmis oyun neticesi tapildi: 1 / 1 sehife. Yenilenen fayl: 1
+Yoxlanacaq setir: 72
+[diaq] https://www.flashscore.com/match/football/city-club-jLstWp54/mohammedan-6gHbafQi/?mid=OGmIOFO0
+   wrapper='3-1' status='Finished' start='15.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '3-1', 'ht': '1-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/gokulam-kerala-tvcuFmUG/hops-SKPGfg0E/?mid=AVxLLP5L
+   wrapper='2-1' status='Finished' start='15.12.2026 17:30'
+   -> {'start_time': '17:30', 'status': 'Finished', 'ft': '2-1', 'ht': '1-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/cagliari-ju9PNY1N/genoa-zDpdICPp/?mid=0UCyLjj3
+   wrapper='6-0' status='Finished' start='15.12.2026 15:00'
+   -> {'start_time': '15:00', 'status': 'Finished', 'ft': '6-0', 'ht': '2-0', 'done': True}
+Bitmis oyun neticesi tapildi: 40 / 66 sehife. Yenilenen fayl: 2
