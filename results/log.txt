@@ -1,2 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-18 hele bitmeyib.
-Yenilenecek netice yoxdur.
+Yoxlanacaq setir: 57
+[diaq] https://www.flashscore.com/match/football/buriram-united-f-c-r3QHlQs7/manila-digger-0retwjin/?mid=OnCXiCIG
+   wrapper='0-1' status='Finished' start='16.12.2026 15:00'
+   -> {'start_time': '15:00', 'status': 'Finished', 'ft': '0-1', 'ht': '0-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/southern-district-WzPAaQXj/tai-po-h8YFEasQ/?mid=A13fyQIG
+   wrapper='0-4' status='Finished' start='16.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '0-4', 'ht': '0-2', 'done': True}
+[diaq] https://www.flashscore.com/match/football/batavia-fiZ5R5Q7/persikotas-nusantara-vgjR4Ao3/?mid=QVS21Ome
+   wrapper='2-0' status='Finished' start='16.12.2026 12:30'
+   -> {'start_time': '12:30', 'status': 'Finished', 'ft': '2-0', 'ht': '1-0', 'done': True}
+Bitmis oyun neticesi tapildi: 27 / 51 sehife. Yenilenen fayl: 2
