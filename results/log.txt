@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-18 hele bitmeyib.
-Yoxlanacaq setir: 91
-[diaq] https://www.flashscore.com/match/football/al-shamiya-fc-vFTknll1/khaitan-4KZ0fvcH/?mid=MDGpNUft
-   wrapper='0-4' status='Finished' start='17.12.2026 18:25'
-   -> {'start_time': '18:25', 'status': 'Finished', 'ft': '0-4', 'ht': '0-2', 'done': True}
-[diaq] https://www.flashscore.com/match/football/nairobi-city-stars-OjJ2tnNn/naivas-fc-jJ1fISq1/?mid=KtIDwlG5
-   wrapper='5-0' status='Finished' start='17.12.2026 16:00'
-   -> {'start_time': '16:00', 'status': 'Finished', 'ft': '5-0', 'ht': '1-0', 'done': True}
+Yoxlanacaq setir: 3
 [diaq] https://www.flashscore.com/match/football/burgan-j5EVs5UB/ittihad-al-shorta-IDva5cfA/?mid=UwKhL8Ph
    wrapper='-' status='' start='18.12.2026 18:25'
    -> {'start_time': '18:25', 'status': '', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 22 / 82 sehife. Yenilenen fayl: 3
+[diaq] https://www.flashscore.com/match/football/rovers-0xS1lFme/saint-louis-OjFGAutG/?mid=C4fylkWQ
+   wrapper='-' status='' start='20.12.2026 16:00'
+   -> {'start_time': '16:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/al-jaish-KhZ6BcYe/al-shorta-nuw28Zs1/?mid=dhAVe2Fr
+   wrapper='-' status='' start='18.12.2026 20:00'
+   -> {'start_time': '20:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
+Bitmis oyun neticesi tapildi: 0 / 3 sehife. Yenilenen fayl: 2
