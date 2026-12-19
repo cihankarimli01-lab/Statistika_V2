@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-22 hele bitmeyib.
-Yoxlanacaq setir: 75
+Yoxlanacaq setir: 427
 [diaq] https://www.flashscore.com/match/football/rovers-0xS1lFme/saint-louis-OjFGAutG/?mid=C4fylkWQ
    wrapper='-' status='' start='20.12.2026 16:00'
    -> {'start_time': '16:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
 [diaq] https://www.flashscore.com/match/football/ethiopian-insurance-27bLOvM3/welayta-dicha-6PbLEfbd/?mid=6uFfTQ64
-   wrapper='-' status='' start='19.12.2026 16:30'
-   -> {'start_time': '16:30', 'status': '', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/club-colonial-0dgkOuls/rc-saint-joseph-KzllndiT/?mid=UcOTDkB7
-   wrapper='1-2' status='Finished' start='19.12.2026 04:00'
-   -> {'start_time': '04:00', 'status': 'Finished', 'ft': '1-2', 'ht': '0-1', 'done': True}
-Bitmis oyun neticesi tapildi: 2 / 68 sehife. Yenilenen fayl: 3
+   wrapper='0-0' status='Finished' start='19.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '0-0', 'ht': '0-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/basaksehir-YqP5NmC1/erzurumspor-fk-xQZ3CpVE/?mid=Ik5fOD8d
+   wrapper='1-1' status='Finished' start='19.12.2026 17:00'
+   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '1-1', 'ht': '1-1', 'done': True}
+Bitmis oyun neticesi tapildi: 189 / 200 sehife. Yenilenen fayl: 4
