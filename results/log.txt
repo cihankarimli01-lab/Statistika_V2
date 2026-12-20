@@ -1,12 +1,12 @@
 Skan lazim deyil: son tarix 2026-12-22 hele bitmeyib.
-Yoxlanacaq setir: 427
+Yoxlanacaq setir: 224
 [diaq] https://www.flashscore.com/match/football/rovers-0xS1lFme/saint-louis-OjFGAutG/?mid=C4fylkWQ
    wrapper='-' status='' start='20.12.2026 16:00'
    -> {'start_time': '16:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/ethiopian-insurance-27bLOvM3/welayta-dicha-6PbLEfbd/?mid=6uFfTQ64
-   wrapper='0-0' status='Finished' start='19.12.2026 16:30'
-   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '0-0', 'ht': '0-0', 'done': True}
-[diaq] https://www.flashscore.com/match/football/basaksehir-YqP5NmC1/erzurumspor-fk-xQZ3CpVE/?mid=Ik5fOD8d
-   wrapper='1-1' status='Finished' start='19.12.2026 17:00'
-   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '1-1', 'ht': '1-1', 'done': True}
-Bitmis oyun neticesi tapildi: 189 / 200 sehife. Yenilenen fayl: 4
+[diaq] https://www.flashscore.com/match/football/sb-stade-mouscronnois-AaiSyx4N/sg-tertre-hautrage-Cv4J4n8S/?mid=jVopRknK
+   wrapper='1-1' status='Finished' start='19.12.2026 23:00'
+   -> {'start_time': '23:00', 'status': 'Finished', 'ft': '1-1', 'ht': '0-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/aiglons-hl-4ACUFkod/eland-de-derby-jRzCSSU1/?mid=zDALOtCL
+   wrapper='-' status='FRO - Final result only.' start='19.12.2026 18:30'
+   -> {'start_time': '18:30', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+Bitmis oyun neticesi tapildi: 16 / 200 sehife. Yenilenen fayl: 3
