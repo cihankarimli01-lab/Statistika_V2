@@ -5,9 +5,9 @@
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#111827;--mut:#6b7280;--line:#e5e7eb;--hd:#111827;--hdt:#fff;
 --g1:#fde68a;--g1t:#78350f;--g2:#e5e7eb;--g2t:#374151;--g3:#fed7aa;--g3t:#7c2d12;--no:#f9fafb;
---t3:#16a34a;--t2:#2563eb;--t1:#6b7280}
+--g4:#bfdbfe;--g4t:#1e3a8a;--t4:#15803d;--t3:#16a34a;--t2:#2563eb;--t1:#6b7280}
 @media(prefers-color-scheme:dark){:root{--bg:#0b0f14;--card:#151b23;--tx:#e5e7eb;--mut:#9ca3af;--line:#262e38;--hd:#1f2937;--hdt:#f3f4f6;
---g1:#78590a;--g1t:#fef3c7;--g2:#374151;--g2t:#f3f4f6;--g3:#7c3a12;--g3t:#ffedd5;--no:#10161d}}
+--g1:#78590a;--g1t:#fef3c7;--g2:#374151;--g2t:#f3f4f6;--g3:#7c3a12;--g3t:#ffedd5;--g4:#1e3a5f;--g4t:#dbeafe;--no:#10161d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .top{padding:12px 12px 4px}
@@ -18,17 +18,19 @@ h1{margin:0 0 10px;font-size:18px}
 input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
 .info{padding:6px 14px;color:var(--mut);font-size:12px}
 .wrap{margin:0 12px 24px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:720px}
+table{border-collapse:collapse;width:100%;min-width:820px}
 th{background:var(--hd);color:var(--hdt);text-align:left;padding:9px 10px;font-weight:600;font-size:12px;white-space:nowrap}
 td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:middle}
 tr.lg td{background:var(--no);color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
 .badge{display:inline-block;min-width:38px;text-align:center;color:#fff;border-radius:6px;padding:3px 7px;font-weight:700;font-size:12px}
-.b3{background:var(--t3)}.b2{background:var(--t2)}.b1{background:var(--t1)}
+.b4{background:var(--t4)}.b3{background:var(--t3)}.b2{background:var(--t2)}.b1{background:var(--t1)}
+.op{color:var(--mut);font-weight:400}
 .tm b{display:block}.tm span,.gm{color:var(--mut);font-size:12px}
 .c{text-align:center;min-width:92px}
 .c .r{font-size:16px;font-weight:800;display:block}
 .c .o{font-size:11px;display:block;opacity:.85}
 .r1{background:var(--g1);color:var(--g1t)}.r2{background:var(--g2);color:var(--g2t)}.r3{background:var(--g3);color:var(--g3t)}
+.r4{background:var(--g4);color:var(--g4t)}
 .rn{background:var(--no);color:var(--mut)}
 .empty{padding:36px 12px;text-align:center;color:var(--mut)}
 .xp{display:block;margin-top:2px;font-size:12px;color:var(--tx)}
@@ -46,7 +48,7 @@ tr.lg td{background:var(--no);color:var(--mut);font-weight:700;font-size:12px;te
 <input id="q" placeholder="Axtar: komanda v&#601; ya liqa"></div></div>
 <div id="main"><div class="info" id="info"></div>
 <div class="wrap"><table><thead><tr>
-<th>Uy&#287;.</th><th>Komanda</th><th>Oyun</th><th>N&ouml;vb&#601;ti 1</th><th>N&ouml;vb&#601;ti 2</th><th>N&ouml;vb&#601;ti 3</th>
+<th>Uy&#287;.</th><th>Komanda</th><th>Oyun</th><th>N&ouml;vb&#601;ti 1</th><th>N&ouml;vb&#601;ti 2</th><th>N&ouml;vb&#601;ti 3</th><th>N&ouml;vb&#601;ti 4</th>
 </tr></thead><tbody id="out"></tbody></table></div></div>
 <div id="rev" style="display:none"></div>
 <script>
@@ -56,9 +58,17 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function chips(el,items,sel,fn){el.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="chip"+(it[0]===sel?" on":"");b.innerHTML=it[1];b.onclick=function(){fn(it[0])};el.appendChild(b)})}
 function resCls(x){var m=/^(\d+)-(\d+)$/.exec(x.ft||"");if(!m)return"";var h=+m[1],a=+m[2],t=x.komanda||"",o=x.oyun||"";var home=o.indexOf(t+" - ")===0,away=o.length>=t.length+3&&o.slice(-(t.length+3))===" - "+t;var g=home?h-a:away?a-h:null;return g===null?"":g>0?"w":g<0?"l":"d"}
 function resHtml(x){if(x.ft)return '<div class="res '+resCls(x)+'">FT '+esc(x.ft)+(x.ht?' &middot; HT '+esc(x.ht):'')+'</div>';if(x.status)return '<div class="res">'+esc(x.status)+'</div>';return""}
+function gameHtml(x){
+  var t=x.komanda||"",o=x.oyun||"",sd=side(x);
+  if(!sd)return esc(o);
+  var opp=x.reqib||(sd==="h"?o.slice(t.length+3):o.slice(0,o.length-t.length-3));
+  var T='<b>'+esc(t)+'</b>'+(x.komandanin_yeri?' <span class="op">('+esc(x.komandanin_yeri)+')</span>':'');
+  var O=esc(opp)+(x.reqib_yeri?' <span class="op">('+esc(x.reqib_yeri)+')</span>':'');
+  return sd==="h"?T+' - '+O:O+' - '+T;
+}
 function cell(d){
   if(!d)return '<td class="c rn"><span class="r">&ndash;</span></td>';
-  var r=d.rank,ok=typeof r==="number",cl=r===1?"r1":r===2?"r2":r===3?"r3":"rn";
+  var r=d.rank,ok=typeof r==="number",cl=r===1?"r1":r===2?"r2":r===3?"r3":r===4?"r4":"rn";
   return '<td class="c '+cl+'"><span class="r">'+(ok?r:"&ndash;")+'</span><span class="o">'+esc(d.opp)+'</span><span class="o">'+esc(d.ha)+(d.date?" &middot; "+esc(d.date):"")+'</span></td>';
 }
 function renderViews(){chips($("views"),[["tab","C&#601;dv&#601;l"],["rev","&Ccedil;evrilm&#601;l&#601;r"]],view,function(v){view=v;go()})}
@@ -136,25 +146,27 @@ function renderRev(){
 function draw(){
   renderViews();
   chips($("dates"),[["ALL","B&uuml;t&uuml;n g&uuml;nl&#601;r"]].concat(D.slice(-14).map(function(d){return [d,d.slice(8)+"."+d.slice(5,7)]})),cur,function(d){cur=d;load()});
-  chips($("tiers"),[["","Ham&#305;s&#305;"],["3","3/3"],["2","2/3"],["1","1/3"]],tier,function(t){tier=t;draw()});
+  var tset={};rows.forEach(function(x){tset[String(x.uygunluq).replace(/\s/g,"")]=1});
+  var tl=Object.keys(tset).sort(function(a,b){var pa=a.split("/"),pb=b.split("/");return (pb[0]-pa[0])||(pb[1]-pa[1])}).map(function(u){return [u,u]});
+  chips($("tiers"),[["","Ham&#305;s&#305;"]].concat(tl),tier,function(t){tier=t;draw()});
   var q=$("q").value.toLowerCase();
-  var r=rows.filter(function(x){return (!tier||x.uygunluq.charAt(0)===tier)&&(x.komanda+" "+x.liqa+" "+x.oyun).toLowerCase().indexOf(q)>-1});
+  var r=rows.filter(function(x){return (!tier||String(x.uygunluq).replace(/\s/g,"")===tier)&&(x.komanda+" "+x.liqa+" "+x.oyun).toLowerCase().indexOf(q)>-1});
   r.sort(function(a,b){return (cur==='ALL'?String(a.tarix).localeCompare(String(b.tarix)):0)||(b.uygunluq.charAt(0)-a.uygunluq.charAt(0))||a.liqa.localeCompare(b.liqa)||String(a.vaxt).localeCompare(String(b.vaxt))});
   var h="",last="";
   r.forEach(function(x){
-    var gk=(cur==='ALL'?x.tarix+' | ':'')+x.liqa;if(gk!==last){last=gk;h+='<tr class="lg"><td colspan="6">'+(cur==='ALL'?esc(x.tarix.slice(8)+'.'+x.tarix.slice(5,7))+' &middot; ':'')+esc(x.liqa)+'</td></tr>'}
+    var gk=(cur==='ALL'?x.tarix+' | ':'')+x.liqa;if(gk!==last){last=gk;h+='<tr class="lg"><td colspan="7">'+(cur==='ALL'?esc(x.tarix.slice(8)+'.'+x.tarix.slice(5,7))+' &middot; ':'')+esc(x.liqa)+'</td></tr>'}
     var n=x.uygunluq.charAt(0),k=parseInt(n,10)||0,dt=x.detal||[];
     h+='<tr><td><span class="badge b'+n+'">'+esc(x.uygunluq)+'</span></td>'
      +'<td class="tm"><b>'+esc(x.komanda)+'</b><span>'+(x.komandanin_yeri?'yer: '+esc(x.komandanin_yeri):'')+'</span>'+(x.xal!==''&&x.xal!=null?'<span class="xp">'+esc(x.xal)+' xal'+(x.qalib_yer?' &middot; qalib olsa yeri: <b>'+esc(x.qalib_yer)+'</b>':'')+'</span>':'')+'</td>'
-     +'<td class="gm">'+esc(x.oyun)+'<br>'+(x.tarix?'<b>'+esc(x.tarix.slice(8)+'.'+x.tarix.slice(5,7))+'</b> ':'')+esc(x.vaxt||'')+resHtml(x)+'</td>'
-     +cell(k>0?dt[0]:null)+cell(k>1?dt[1]:null)+cell(k>2?dt[2]:null)+'</tr>';
+     +'<td class="gm">'+gameHtml(x)+'<br>'+(x.tarix?'<b>'+esc(x.tarix.slice(8)+'.'+x.tarix.slice(5,7))+'</b> ':'')+esc(x.vaxt||'')+resHtml(x)+'</td>'
+     +cell(k>0?dt[0]:null)+cell(k>1?dt[1]:null)+cell(k>2?dt[2]:null)+cell(k>3?dt[3]:null)+'</tr>';
   });
-  $("out").innerHTML=h||'<tr><td colspan="6" class="empty">N&#601;tic&#601; yoxdur</td></tr>';
+  $("out").innerHTML=h||'<tr><td colspan="7" class="empty">N&#601;tic&#601; yoxdur</td></tr>';
   $("info").textContent=r.length+" n\u0259tic\u0259"+(cur&&cur!=="ALL"?" \u00b7 "+cur:"");
 }
 function load(){
   if(cur==="ALL"){
-    Promise.all(D.slice(-4).map(function(d){return fetch("data/"+d+".json").then(function(r){return r.json()}).catch(function(){return []})}))
+    Promise.all(D.slice(-6).map(function(d){return fetch("data/"+d+".json").then(function(r){return r.json()}).catch(function(){return []})}))
       .then(function(a){rows=[].concat.apply([],a);draw()});
     return;
   }
