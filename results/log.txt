@@ -1,12 +1,134 @@
-Skan lazim deyil: son tarix 2026-12-22 hele bitmeyib.
-Yoxlanacaq setir: 224
+Skan olunacaq gun ofsetleri: [2]
+
+########## 2026-12-23 (ofset 2) | kecen vaxt: 0.0 dq ##########
+[diaq] oyun sayi: ilk=89, acmadan sonra=118, sonda=118, acilan bagli liqa=6
+[diaq] liqa basliqlari: 46, linki tapilmayan: 0, oyun: 118
+[diaq] B1: ALBANIA Abissnet Superiore | /football/albania/abissnet-superiore/ | oyun:3
+[diaq] B2: ALBANIA Kategoria e Parë | /football/albania/kategoria-e-pare/ | oyun:1
+[diaq] B3: ANGOLA Girabola | /football/angola/girabola/ | oyun:1
+[diaq] B4: AZERBAIJAN I Liqa | /football/azerbaijan/i-liqa/ | oyun:1
+[diaq] B5: BURKINA FASO Premier League | /football/burkina-faso/premier-league/ | oyun:6
+[diaq] B6: BURUNDI Primus League | /football/burundi/primus-league/ | oyun:1
+[diaq] B7: CAMEROON Elite One | /football/cameroon/elite-one/ | oyun:3
+[diaq] B8: DR CONGO Ligue 1 | /football/dr-congo/ligue-1/ | oyun:1
+[diaq] B9: EGYPT Premier League | /football/egypt/premier-league/ | oyun:3
+[diaq] B10: ETHIOPIA Premier League | /football/ethiopia/premier-league/ | oyun:1
+[diaq] B11: GABON Championnat D1 | /football/gabon/championnat-d1/ | oyun:7
+[diaq] B12: GREECE Super League | /football/greece/super-league/ | oyun:1
+[diaq] B13: GREECE Greek Cup - Play Offs | /football/greece/greek-cup/ | oyun:4
+[diaq] B14: HONG KONG Premier League U22 | /football/hong-kong/premier-league-u22/ | oyun:4
+[diaq] B15: INDONESIA Super League | /football/indonesia/super-league/ | oyun:2
+[diaq] B16: IRAN Persian Gulf Pro League | /football/iran/persian-gulf-pro-league/ | oyun:3
+[diaq] B17: IRAN Azadegan League | /football/iran/azadegan-league/ | oyun:6
+[diaq] B18: ITALY Super Cup | /football/italy/super-cup/ | oyun:1
+[diaq] B19: JAPAN Emperors Cup | /football/japan/emperors-cup/ | oyun:4
+[diaq] B20: JORDAN Premier League | /football/jordan/premier-league/ | oyun:2
+[diaq] B21: LEBANON Premier League | /football/lebanon/premier-league/ | oyun:1
+[diaq] B22: MALAYSIA Super League | /football/malaysia/super-league/ | oyun:2
+[diaq] B23: MALI Premiere Division | /football/mali/premiere-division/ | oyun:1
+[diaq] B24: MEXICO Liga MX Women - Apertura - Play Offs | /football/mexico/liga-mx-women/ | oyun:1
+[diaq] B25: MOROCCO Botola Pro | /football/morocco/botola-pro/ | oyun:2
+[diaq] B26: PORTUGAL Liga Portugal | /football/portugal/liga-portugal/ | oyun:1
+[diaq] B27: PORTUGAL Liga Portugal 2 | /football/portugal/liga-portugal-2/ | oyun:1
+[diaq] B28: RWANDA Premier League | /football/rwanda/premier-league/ | oyun:1
+[diaq] B29: SAUDI ARABIA Division 1 | /football/saudi-arabia/division-1/ | oyun:3
+[diaq] B30: SAUDI ARABIA Super Cup | /football/saudi-arabia/super-cup/ | oyun:1
+[diaq] B31: SCOTLAND Championship | /football/scotland/championship/ | oyun:2
+[diaq] B32: SCOTLAND League One | /football/scotland/league-one/ | oyun:2
+[diaq] B33: SCOTLAND League Two | /football/scotland/league-two/ | oyun:2
+[diaq] B34: SCOTLAND Lowland League | /football/scotland/lowland-league/ | oyun:3
+[diaq] B35: SOUTH AFRICA Betway Premiership | /football/south-africa/betway-premiership/ | oyun:1
+[diaq] B36: SUDAN Premier League | /football/sudan/premier-league/ | oyun:2
+[diaq] B37: SYRIA Premier League | /football/syria/premier-league/ | oyun:4
+[diaq] B38: THAILAND Thai League 1 | /football/thailand/thai-league-1/ | oyun:3
+[diaq] B39: TUNISIA Ligue Professionnelle 1 | /football/tunisia/ligue-professionnelle-1/ | oyun:1
+[diaq] B40: TURKEY Turkish Cup - Qualification | /football/turkey/turkish-cup/ | oyun:6
+[diaq] B41: TURKEY U19 League | /football/turkey/u19-league/ | oyun:1
+[diaq] B42: TURKEY Super Lig Women | /football/turkey/super-lig-women/ | oyun:8
+[diaq] B43: UGANDA Premier League | /football/uganda/premier-league/ | oyun:3
+[diaq] B44: UNITED ARAB EMIRATES UAE League | /football/united-arab-emirates/uae-league/ | oyun:3
+[diaq] B45: WORLD Club Friendly | /football/world/club-friendly/ | oyun:3
+[diaq] B46: ZAMBIA Super League | /football/zambia/super-league/ | oyun:5
+23.12.2026: 118 oyun tapildi
+46 liqa (linki olmadigi ucun atilan oyun: 0)
+[1/46] ALBANIA Abissnet Superiore ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:5, tarixli:5] 0 uygun
+[2/46] ALBANIA Kategoria e Parë ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:37, tarixli:36] 
+   [diaq] tarixsiz numune: ['Iliria Fushe-KrujeSopoti Librazhd']
+   1 uygun
+[3/46] ANGOLA Girabola ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:113, tarixli:38] 
+   [diaq] tarixsiz numune: ['Primeiro de MaioAcademica', 'Sao SalvadorBravos do Maquis', 'WilieteDesportivo Huila']
+   0 uygun
+[4/46] AZERBAIJAN I Liqa ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:80, tarixli:26] 0 uygun
+[5/46] BURKINA FASO Premier League ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:104, tarixli:37] 0 uygun
+[6/46] BURUNDI Primus League ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:1, tarixli:1] 0 uygun
+[7/46] CAMEROON Elite One ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:109, tarixli:33] 0 uygun
+[8/46] DR CONGO Ligue 1 ... [cedvel:26 komanda, qrup:2, xal:26, fixtures:105, tarixli:28] 0 uygun
+[9/46] EGYPT Premier League ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:80, tarixli:38] 0 uygun
+[10/46] ETHIOPIA Premier League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:113, tarixli:35] 0 uygun
+[11/46] GABON Championnat D1 ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:112, tarixli:36] 0 uygun
+[12/46] GREECE Super League ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:78, tarixli:32] 0 uygun
+[13/46] GREECE Greek Cup - Play Offs ... cedvel yoxdur (kubok/turnir?) - kecildi
+[14/46] HONG KONG Premier League U22 ... [cedvel:11 komanda, qrup:1, xal:11, fixtures:62, tarixli:34] 1 uygun
+[15/46] INDONESIA Super League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:105, tarixli:29] 0 uygun
+[16/46] IRAN Persian Gulf Pro League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:65, tarixli:37] 1 uygun
+[17/46] IRAN Azadegan League ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:40, tarixli:38] 0 uygun
+[18/46] ITALY Super Cup ... cedvel yoxdur (kubok/turnir?) - kecildi
+[19/46] JAPAN Emperors Cup ... cedvel yoxdur (kubok/turnir?) - kecildi
+[20/46] JORDAN Premier League ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:10, tarixli:10] 0 uygun
+[21/46] LEBANON Premier League ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:1, tarixli:1] 0 uygun
+[22/46] MALAYSIA Super League ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:71, tarixli:33] 0 uygun
+[23/46] MALI Premiere Division ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:1, tarixli:1] 0 uygun
+[24/46] MEXICO Liga MX Women - Apertura - Play Offs ... cedvel yoxdur (kubok/turnir?) - kecildi
+[25/46] MOROCCO Botola Pro ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:16, tarixli:16] 0 uygun
+[26/46] PORTUGAL Liga Portugal ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:113, tarixli:35] 1 uygun
+[27/46] PORTUGAL Liga Portugal 2 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:113, tarixli:29] 0 uygun
+[28/46] RWANDA Premier League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:110, tarixli:36] 0 uygun
+[29/46] SAUDI ARABIA Division 1 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:35, tarixli:27] 0 uygun
+[30/46] SAUDI ARABIA Super Cup ... cedvel yoxdur (kubok/turnir?) - kecildi
+[31/46] SCOTLAND Championship ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:86, tarixli:26] 0 uygun
+[32/46] SCOTLAND League One ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:85, tarixli:30] 0 uygun
+[33/46] SCOTLAND League Two ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:91, tarixli:36] 1 uygun
+[34/46] SCOTLAND Lowland League ... [cedvel:33 komanda, qrup:2, xal:33, fixtures:118, tarixli:39] 0 uygun
+[35/46] SOUTH AFRICA Betway Premiership ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:110, tarixli:37] 0 uygun
+[36/46] SUDAN Premier League ... [cedvel:33 komanda, qrup:4, xal:33, fixtures:18, tarixli:18] 0 uygun
+[37/46] SYRIA Premier League ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:15, tarixli:15] 0 uygun
+[38/46] THAILAND Thai League 1 ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:107, tarixli:33] 0 uygun
+[39/46] TUNISIA Ligue Professionnelle 1 ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:83, tarixli:26] 0 uygun
+[40/46] TURKEY Turkish Cup - Qualification ... cedvel yoxdur (kubok/turnir?) - kecildi
+[41/46] TURKEY U19 League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:111, tarixli:37] 0 uygun
+[42/46] TURKEY Super Lig Women ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:112, tarixli:37] 0 uygun
+[43/46] UGANDA Premier League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:12, tarixli:12] 0 uygun
+[44/46] UNITED ARAB EMIRATES UAE League ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:48, tarixli:27] 1 uygun
+[45/46] WORLD Club Friendly ... cedvel yoxdur (kubok/turnir?) - kecildi
+[46/46] ZAMBIA Super League ... [cedvel:20 komanda, qrup:2, xal:20, fixtures:50, tarixli:38] 0 uygun
+
+=== NETICE ===
+
+--- 2 / 4 top komanda ile (2026-12-23) ---
+2026-12-23 | ALBANIA Kategoria e Parë | 16:30 | Korabi Peshkopi - Kukesi
+   -> Korabi Peshkopi (9, xal 16, qalib olsa 8): yerler [4,1,-,-] Bylis (4-ci yer, qonaq, 26.12.) | Besa Kavaje (1-ci yer, ev, 17.01.)
+2026-12-23 | HONG KONG Premier League U22 |  | Southern District U22 - Hong Kong Rangers U22
+   -> Southern District U22 (4, xal 13, qalib olsa 3-4): yerler [3,1,-,-] Kitchee U22 (3-ci yer, qonaq, 27.12.) | Hong Kong FC U22 (1-ci yer, ev, 30.12.)
+2026-12-23 | IRAN Persian Gulf Pro League |  | Mes Shahr Babak - Esteghlal Khuzestan
+   -> Mes Shahr Babak (18, xal 8, qalib olsa 16-17): yerler [4,2,-,-] Tractor (4-ci yer, ev, 29.12.) | Esteghlal F.C. (2-ci yer, ev, 14.01.)
+2026-12-23 | PORTUGAL Liga Portugal |  | Sporting CP - Estoril
+   -> Sporting CP (3, xal 30, qalib olsa 3): yerler [2,4,-,-] Benfica (2-ci yer, qonaq, 30.12.) | Santa Clara (4-ci yer, ev, 03.01.)
+2026-12-23 | SCOTLAND League Two |  | Stranraer - Annan
+   -> Annan (9, xal 16, qalib olsa 8): yerler [4,1,-,-] Spartans (4-ci yer, ev, 02.01.) | Clyde (1-ci yer, ev, 09.01.)
+2026-12-23 | UNITED ARAB EMIRATES UAE League |  | Ittihad Kalba - Bani Yas
+   -> Bani Yas (13, xal 8, qalib olsa 8-10): yerler [1,4,-,-] Al Jazira (1-ci yer, qonaq, 30.12.) | Al Sharjah (4-ci yer, ev, 03.01.)
+
+Cemi 6 uygun. Fayl: top_reqib_2026-12-23.csv
+
+Cemi vaxt: 2.4 deqiqe
+Yoxlanacaq setir: 237
 [diaq] https://www.flashscore.com/match/football/rovers-0xS1lFme/saint-louis-OjFGAutG/?mid=C4fylkWQ
-   wrapper='-' status='' start='20.12.2026 16:00'
-   -> {'start_time': '16:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/sb-stade-mouscronnois-AaiSyx4N/sg-tertre-hautrage-Cv4J4n8S/?mid=jVopRknK
-   wrapper='1-1' status='Finished' start='19.12.2026 23:00'
-   -> {'start_time': '23:00', 'status': 'Finished', 'ft': '1-1', 'ht': '0-1', 'done': True}
+   wrapper='5-4' status='Finished' start='20.12.2026 16:00'
+   -> {'start_time': '16:00', 'status': 'Finished', 'ft': '5-4', 'ht': '3-3', 'done': True}
 [diaq] https://www.flashscore.com/match/football/aiglons-hl-4ACUFkod/eland-de-derby-jRzCSSU1/?mid=zDALOtCL
-   wrapper='-' status='FRO - Final result only.' start='19.12.2026 18:30'
-   -> {'start_time': '18:30', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 16 / 200 sehife. Yenilenen fayl: 3
+   wrapper='2-1' status='Finished' start='19.12.2026 18:30'
+   -> {'start_time': '18:30', 'status': 'Finished', 'ft': '2-1', 'ht': '', 'done': True}
+[diaq] https://www.flashscore.com/match/football/ethiopia-nigd-bank-vFEtMx6M/hadiya-hossana-hOiG83Vs/?mid=bFBnVnxh
+   wrapper='-' status='' start='21.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': '', 'ft': '', 'ht': '', 'done': False}
+Bitmis oyun neticesi tapildi: 189 / 200 sehife. Yenilenen fayl: 4
