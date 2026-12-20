@@ -2,8 +2,8 @@ name: sabah-top-reqib
 
 on:
   schedule:
-    - cron: "0 4 * * *"
-    - cron: "30 21 * * *"
+    - cron: "7 4 * * *"
+    - cron: "41 21 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: "utf-8"
@@ -28,17 +28,21 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
 
-      - name: Skan (yalniz yeni blok lazimdirsa)
+      - name: Skan (yalniz catismayan gunler)
+        continue-on-error: true
+        timeout-minutes: 125
         run: |
-          python -u sabah_top_reqib.py --auto --block 4 --top 3 --next 3 2>&1 | tee log.txt
+          python -u sabah_top_reqib.py --auto --block 3 --workers 4 --max-minutes 110 --top 4 --next 4 --min 2 2>&1 | tee log.txt
 
       - name: CSV-ni JSON-a cevir
         run: |
           python make_json.py
 
       - name: Bitmis oyunlarin neticesini yenile
+        continue-on-error: true
+        timeout-minutes: 35
         run: |
-          python -u update_results.py 2>&1 | tee -a log.txt
+          python -u update_results.py --max-minutes 25 2>&1 | tee -a log.txt
 
       - name: Neticeni repoya yaz
         if: always()
