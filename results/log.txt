@@ -1,12 +1,12 @@
 Skan lazim deyil: blokun butun gunleri artiq var.
-Yoxlanacaq setir: 20
+Yoxlanacaq setir: 45
 [diaq] https://www.flashscore.com/match/football/ethiopia-nigd-bank-vFEtMx6M/hadiya-hossana-hOiG83Vs/?mid=bFBnVnxh
-   wrapper='-' status='' start='21.12.2026 16:30'
-   -> {'start_time': '16:30', 'status': '', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/dortmund-vVcwNP6f/nottingham-bmFCwchM/?mid=S2TbqALq
-   wrapper='-' status='' start='21.12.2026 23:00'
-   -> {'start_time': '23:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/dormaa-unity-hxGtHzye/mighty-royals-0KINawDa/?mid=b9KJoptp
-   wrapper='-' status='FRO - Final result only.' start='21.12.2026 19:00'
-   -> {'start_time': '19:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 3 / 18 sehife. Yenilenen fayl: 2
+   wrapper='0-0' status='Finished' start='21.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '0-0', 'ht': '0-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/bengaluru-united-b3tgx6gt/chanmari-65SX6RP2/?mid=dxUo3DIq
+   wrapper='0-1' status='Finished' start='21.12.2026 14:00'
+   -> {'start_time': '14:00', 'status': 'Finished', 'ft': '0-1', 'ht': '0-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/persekabpas-pasuruan-pWi4fxUs/persipani-paniai-EcyBdKPr/?mid=fHgAtCm2
+   wrapper='0-1' status='Finished' start='21.12.2026 12:30'
+   -> {'start_time': '12:30', 'status': 'Finished', 'ft': '0-1', 'ht': '0-1', 'done': True}
+Bitmis oyun neticesi tapildi: 27 / 42 sehife. Yenilenen fayl: 3
