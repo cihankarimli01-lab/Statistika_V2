@@ -1,6 +1,12 @@
 Skan lazim deyil: blokun butun gunleri artiq var.
-Yoxlanacaq setir: 1
-[diaq] https://www.flashscore.com/match/football/chapelton-AZJexZFC/montego-bay-pSsPYXRh/?mid=xGDgYji2
-   wrapper='2-1' status='Finished' start='22.12.2026 02:05'
-   -> {'start_time': '02:05', 'status': 'Finished', 'ft': '2-1', 'ht': '2-1', 'done': True}
-Bitmis oyun neticesi tapildi: 1 / 1 sehife. Yenilenen fayl: 1
+Yoxlanacaq setir: 21
+[diaq] https://www.flashscore.com/match/football/atlantic-fgWq3LpK/tonnerre-A3XYIod2/?mid=UXEsvu85
+   wrapper='-' status='FRO - Final result only.' start='22.12.2026 17:00'
+   -> {'start_time': '17:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/java-united-KUGXCpwa/pss-sleman-K4StJRTI/?mid=dzeJoB7E
+   wrapper='3-3' status='Finished' start='22.12.2026 12:30'
+   -> {'start_time': '12:30', 'status': 'Finished', 'ft': '3-3', 'ht': '1-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/cr-belouizdad-vNJLB2jP/kabylie-Wfaskwf0/?mid=MNwbm4w0
+   wrapper='1-1' status='Finished' start='22.12.2026 23:00'
+   -> {'start_time': '23:00', 'status': 'Finished', 'ft': '1-1', 'ht': '0-0', 'done': True}
+Bitmis oyun neticesi tapildi: 13 / 21 sehife. Yenilenen fayl: 2
