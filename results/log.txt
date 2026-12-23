@@ -1,12 +1,12 @@
 Skan lazim deyil: blokun butun gunleri artiq var.
-Yoxlanacaq setir: 21
+Yoxlanacaq setir: 3
 [diaq] https://www.flashscore.com/match/football/atlantic-fgWq3LpK/tonnerre-A3XYIod2/?mid=UXEsvu85
    wrapper='-' status='FRO - Final result only.' start='22.12.2026 17:00'
    -> {'start_time': '17:00', 'status': 'FRO - Final result only.', 'ft': '', 'ht': '', 'done': False}
-[diaq] https://www.flashscore.com/match/football/java-united-KUGXCpwa/pss-sleman-K4StJRTI/?mid=dzeJoB7E
-   wrapper='3-3' status='Finished' start='22.12.2026 12:30'
-   -> {'start_time': '12:30', 'status': 'Finished', 'ft': '3-3', 'ht': '1-1', 'done': True}
-[diaq] https://www.flashscore.com/match/football/cr-belouizdad-vNJLB2jP/kabylie-Wfaskwf0/?mid=MNwbm4w0
-   wrapper='1-1' status='Finished' start='22.12.2026 23:00'
-   -> {'start_time': '23:00', 'status': 'Finished', 'ft': '1-1', 'ht': '0-0', 'done': True}
-Bitmis oyun neticesi tapildi: 13 / 21 sehife. Yenilenen fayl: 2
+[diaq] https://www.flashscore.com/match/football/fc-felgueiras-8AHslu7F/leiria-AceEgPi5/?mid=SO6P5PaT
+   wrapper='-' status='' start='10.02.2027 22:00'
+   -> {'start_time': '22:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
+[diaq] https://www.flashscore.com/match/football/estoril-htoKuYZl/sporting-cp-tljXuHBC/?mid=29kJUOpC
+   wrapper='3-1' status='Finished' start='23.12.2026 00:45'
+   -> {'start_time': '00:45', 'status': 'Finished', 'ft': '3-1', 'ht': '0-1', 'done': True}
+Bitmis oyun neticesi tapildi: 1 / 3 sehife. Yenilenen fayl: 2
