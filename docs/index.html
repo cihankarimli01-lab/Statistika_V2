@@ -25,6 +25,7 @@ tr.lg td{background:var(--no);color:var(--mut);font-weight:700;font-size:12px;te
 .badge{display:inline-block;min-width:38px;text-align:center;color:#fff;border-radius:6px;padding:3px 7px;font-weight:700;font-size:12px}
 .b4{background:var(--t4)}.b3{background:var(--t3)}.b2{background:var(--t2)}.b1{background:var(--t1)}
 .op{color:var(--mut);font-weight:400}
+.hf{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;background:var(--g1);color:var(--g1t);white-space:nowrap}
 .tm b{display:block}.tm span,.gm{color:var(--mut);font-size:12px}
 .c{text-align:center;min-width:92px}
 .c .r{font-size:16px;font-weight:800;display:block}
@@ -52,18 +53,20 @@ tr.lg td{background:var(--no);color:var(--mut);font-weight:700;font-size:12px;te
 </tr></thead><tbody id="out"></tbody></table></div></div>
 <div id="rev" style="display:none"></div>
 <script>
-var D=[],cur="",tier="",rows=[],view="tab",ALL=null;
+var D=[],cur="",tier="",rows=[],view="tab",ALL=null,hfOnly=false;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function chips(el,items,sel,fn){el.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="chip"+(it[0]===sel?" on":"");b.innerHTML=it[1];b.onclick=function(){fn(it[0])};el.appendChild(b)})}
 function resCls(x){var m=/^(\d+)-(\d+)$/.exec(x.ft||"");if(!m)return"";var h=+m[1],a=+m[2],t=x.komanda||"",o=x.oyun||"";var home=o.indexOf(t+" - ")===0,away=o.length>=t.length+3&&o.slice(-(t.length+3))===" - "+t;var g=home?h-a:away?a-h:null;return g===null?"":g>0?"w":g<0?"l":"d"}
 function resHtml(x){if(x.ft)return '<div class="res '+resCls(x)+'">FT '+esc(x.ft)+(x.ht?' &middot; HT '+esc(x.ht):'')+'</div>';if(x.status)return '<div class="res">'+esc(x.status)+'</div>';return""}
+function hf(wl,lw){var a=[];if(+wl>0)a.push("W/L "+wl);if(+lw>0)a.push("L/W "+lw);return a.length?' <span class="hf">'+a.join(" &middot; ")+'</span>':""}
+function hasHF(x){return +x.wl>0||+x.lw>0||+x.reqib_wl>0||+x.reqib_lw>0}
 function gameHtml(x){
   var t=x.komanda||"",o=x.oyun||"",sd=side(x);
   if(!sd)return esc(o);
   var opp=x.reqib||(sd==="h"?o.slice(t.length+3):o.slice(0,o.length-t.length-3));
-  var T='<b>'+esc(t)+'</b>'+(x.komandanin_yeri?' <span class="op">('+esc(x.komandanin_yeri)+')</span>':'');
-  var O=esc(opp)+(x.reqib_yeri?' <span class="op">('+esc(x.reqib_yeri)+')</span>':'');
+  var T='<b>'+esc(t)+'</b>'+(x.komandanin_yeri?' <span class="op">('+esc(x.komandanin_yeri)+')</span>':'')+hf(x.wl,x.lw);
+  var O=esc(opp)+(x.reqib_yeri?' <span class="op">('+esc(x.reqib_yeri)+')</span>':'')+hf(x.reqib_wl,x.reqib_lw);
   return sd==="h"?T+' - '+O:O+' - '+T;
 }
 function cell(d){
@@ -113,7 +116,6 @@ function renderRev(){
   ml.sort(function(a,b){return String(b.x.tarix).localeCompare(String(a.x.tarix))});
   var h='<div class="sub" style="margin-top:12px"><b>1/2</b>: f&#601;sil&#601;d&#601; ev sahibi &ouml;nd&#601;, oyun sonunda qonaq qalib. <b>2/1</b>: f&#601;sil&#601;d&#601; qonaq &ouml;nd&#601;, sonda ev sahibi qalib. Say ki&ccedil;ik oldu&#287;u &uuml;&ccedil;&uuml;n n&#601;tic&#601;l&#601;r t&#601;xmini g&ouml;st&#601;ricidir.</div>';
   h+='<div class="info">HT/FT n&#601;tic&#601;si olan s&#601;tir: <b>'+nfin+'</b> &middot; &ccedil;evrilm&#601; olan oyun: <b>'+ml.length+'</b> (1/2: '+t12+', 2/1: '+t21+')</div>';
-  // 1) cevrilmis oyunlar
   var b1="";
   ml.forEach(function(m){
     var x=m.x,tm=m.teams.map(function(t){var y=t.x.komandanin_yeri?"yer "+esc(t.x.komandanin_yeri):"",q=t.x.qalib_yer?" &rarr; "+esc(t.x.qalib_yer):"";
@@ -121,17 +123,14 @@ function renderRev(){
     b1+='<tr><td class="gm">'+esc(String(x.tarix).slice(8)+"."+String(x.tarix).slice(5,7))+'</td><td class="gm">'+esc(x.liqa)+'</td><td>'+esc(x.oyun)+'</td>'
       +'<td class="num">HT '+esc(x.ht)+' &middot; FT '+esc(x.ft)+'</td><td class="num"><span class="tp">'+m.tip+'</span></td><td>'+tm+'</td></tr>'});
   h+='<div class="sec">&Ccedil;evrilmi&#351; oyunlar</div>'+tbl('<th>Tarix</th><th>Liqa</th><th>Oyun</th><th>HT / FT</th><th>Tip</th><th>Komanda</th>',b1||'<tr><td colspan="6" class="empty">H&#601;l&#601; &ccedil;evrilm&#601; yoxdur</td></tr>');
-  // 2) yer -> qalib olsa yeri
   var pl=Object.keys(pairs).map(function(k){return pairs[k]}).filter(function(p){return p.k>0});
   pl.sort(function(a,b){return b.k-a.k||pct(b.k,b.n)-pct(a.k,a.n)||a.n-b.n});
   var b2="";pl.slice(0,40).forEach(function(p){b2+='<tr><td class="num pc">'+esc(p.yp)+' &rarr; '+esc(p.qp)+'</td><td class="num">'+p.n+'</td><td class="num">'+p.k+'</td><td class="num pc">'+pct(p.k,p.n)+'%</td><td class="num">'+p.ka+'</td></tr>'});
   h+='<div class="sec">Statistika: yer &rarr; qalib olsa yeri</div><div class="sub">Komanda geri qay&#305;dan (1/2 v&#601; ya 2/1 il&#601; qalib g&#601;l&#601;n) oyunlar. Say: h&#601;min profild&#601; HT/FT-si m&#601;lum b&uuml;t&uuml;n oyunlar.</div>'
     +tbl('<th>Yer &rarr; qalib olsa</th><th>Oyun</th><th>Geri qay&#305;d&#305;b</th><th>%</th><th>&Ouml;nd&#601; olub uduzub</th>',b2||'<tr><td colspan="5" class="empty">M&#601;lumat yoxdur</td></tr>');
-  // 3) yer
   var kl=Object.keys(places).sort(function(a,b){return (+a)-(+b)}),b3="";
   kl.forEach(function(k){var p=places[k];b3+='<tr><td class="num pc">'+esc(k)+'</td><td class="num">'+p.n+'</td><td class="num">'+p.k+'</td><td class="num pc">'+pct(p.k,p.n)+'%</td><td class="num">'+p.ka+'</td></tr>'});
   h+='<div class="sec">Statistika: komandan&#305;n yeri</div>'+tbl('<th>Yer</th><th>Oyun</th><th>Geri qay&#305;d&#305;b</th><th>%</th><th>&Ouml;nd&#601; olub uduzub</th>',b3||'<tr><td colspan="5" class="empty">M&#601;lumat yoxdur</td></tr>');
-  // 4) gelen oyunlar (oxsar profil)
   var ul=[];
   up.forEach(function(x){var k=x.komandanin_yeri+"|"+x.qalib_yer,p=pairs[k];if(x.komandanin_yeri&&x.qalib_yer&&p&&p.k>0)ul.push({x:x,p:p,pl:places[x.komandanin_yeri]})});
   ul.sort(function(a,b){return pct(b.p.k,b.p.n)-pct(a.p.k,a.p.n)||b.p.k-a.p.k||String(a.x.tarix).localeCompare(String(b.x.tarix))});
@@ -149,8 +148,9 @@ function draw(){
   var tset={};rows.forEach(function(x){tset[String(x.uygunluq).replace(/\s/g,"")]=1});
   var tl=Object.keys(tset).sort(function(a,b){var pa=a.split("/"),pb=b.split("/");return (pb[0]-pa[0])||(pb[1]-pa[1])}).map(function(u){return [u,u]});
   chips($("tiers"),[["","Ham&#305;s&#305;"]].concat(tl),tier,function(t){tier=t;draw()});
+  var bh=document.createElement("button");bh.className="chip"+(hfOnly?" on":"");bh.innerHTML="W/L &middot; L/W var";bh.onclick=function(){hfOnly=!hfOnly;draw()};$("tiers").appendChild(bh);
   var q=$("q").value.toLowerCase();
-  var r=rows.filter(function(x){return (!tier||String(x.uygunluq).replace(/\s/g,"")===tier)&&(x.komanda+" "+x.liqa+" "+x.oyun).toLowerCase().indexOf(q)>-1});
+  var r=rows.filter(function(x){return (!tier||String(x.uygunluq).replace(/\s/g,"")===tier)&&(!hfOnly||hasHF(x))&&(x.komanda+" "+x.liqa+" "+x.oyun).toLowerCase().indexOf(q)>-1});
   r.sort(function(a,b){return (cur==='ALL'?String(a.tarix).localeCompare(String(b.tarix)):0)||(b.uygunluq.charAt(0)-a.uygunluq.charAt(0))||a.liqa.localeCompare(b.liqa)||String(a.vaxt).localeCompare(String(b.vaxt))});
   var h="",last="";
   r.forEach(function(x){
