@@ -4,7 +4,7 @@ Flashscore: sabahki oyunlarda komandanin novbeti oyunlarinda liqanin ilk yerleri
 ardicil oynamasini tapir -> CSV + ekran
 
 Isletmek:
-    python sabah_top_reqib.py --days 0 --top 4 --next 4 --min 2
+    python sabah_top_reqib.py --days 0 --top 4 --next 4 --core 3
 """
 import argparse
 import asyncio
@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -39,6 +40,32 @@ SEL = {
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip().lower())
+
+
+def fold(s: str) -> str:
+    """Boyuk/kicik herf ve aksent (i, I, i-noqte) ferqini aradan qaldirir."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", s.casefold()).strip()
+
+
+def load_excludes(path="exclude.txt"):
+    """exclude.txt: her setir bir soz; '#' ile baslayanlar serhdir."""
+    out = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                t = line.strip()
+                if t and not t.startswith("#"):
+                    out.append(fold(t))
+    except Exception:
+        pass
+    return out
+
+
+def is_excluded(name, url, excludes):
+    n, u = fold(name), fold(url or "")
+    return any(e in n or e in u for e in excludes)
 
 
 def parse_dm(t: str):
@@ -96,13 +123,47 @@ def place_if_win(pts, team_key, grp=None):
     return str(best) if best == worst else f"{best}-{worst}"
 
 
+def parse_htft(res):
+    """HT/FT cedvelinden {komanda: (W/L sayi, L/W sayi, oyun sayi)} ve diaqnostika metni.
+    W/L = fasilede onde olub oyunu uduzub; L/W = fasilede geride olub oyunu qazanib."""
+    hdr = [re.sub(r"\s+", "", (h or "")).upper().replace("\\", "/") for h in res.get("hdr", [])]
+    hdr = [h.replace("1", "W").replace("X", "D").replace("2", "L") if re.fullmatch(r"[1X2]/[1X2]", h) else h
+           for h in hdr]
+    cols = []
+    first = next((i for i, h in enumerate(hdr) if re.fullmatch(r"[WDL]/[WDL]", h)), None)
+    if first is not None:
+        cols = [h for h in hdr[first:] if re.fullmatch(r"[WDL]/[WDL]", h)]
+    out = {}
+    for row in res.get("rows", []):
+        key = norm(row[0])
+        vals = [v for v in row[1] if re.fullmatch(r"\d+", v.strip())]
+        if key in out or not vals:
+            continue
+        nums = [int(v) for v in vals]
+        if cols and len(nums) >= len(cols):
+            base = len(nums) - len(cols)
+            wl = nums[base + cols.index("W/L")] if "W/L" in cols else None
+            lw = nums[base + cols.index("L/W")] if "L/W" in cols else None
+            mp = nums[0] if base > 0 else None
+        elif len(nums) >= 9:  # basliq oxunmadi: son 9 xana WW WD WL DW DD DL LW LD LL
+            wl, lw = nums[-7], nums[-3]
+            mp = nums[-10] if len(nums) >= 10 else None
+        else:
+            continue
+        if wl is not None and lw is not None:
+            out[key] = (wl, lw, mp)
+    sample = next(iter(out.items()), None)
+    dbg = f"basliq={res.get('hdr', [])[:14]} sutunlar={cols} komanda={len(out)} numune={sample}"
+    return out, dbg
+
+
 # ------------------------------------------------------------------
 def date_part(t: str) -> str:
     m = re.search(r"\d{1,2}\.\d{1,2}\.", t or "")
     return m.group(0) if m else ""
 
 
-def analyse(day_matches, standings, pts, grp, fixtures, target_date, top_n, next_n, min_hits=1, allow_gap=False):
+def analyse(day_matches, standings, pts, grp, htft, fixtures, target_date, top_n, next_n, min_hits=1, allow_gap=False, core_n=3):
     """Her sabahki oyun ucun her iki komandanin sonraki next_n oyununa baxir."""
     def is_after(dm):
         # ili tap: tarix bugunden evveldirse, gelecek ile aiddir
@@ -174,7 +235,11 @@ def analyse(day_matches, standings, pts, grp, fixtures, target_date, top_n, next
             prefix_ok = pos == list(range(len(pos)))
             if not allow_gap and not prefix_ok:
                 continue
+            # en azi bir reqib ilk core_n yerden olmalidir (yalniz 4-cu yerle oynayan komanda verilmir)
+            if ranks and min(ranks) > core_n:
+                continue
             if count >= min_hits:
+                hf_t, hf_o = htft.get(tkey), htft.get(norm(opp_today))
                 hits.append({
                     "liqa": m["league"],
                     "vaxt": m["time"],
@@ -184,6 +249,10 @@ def analyse(day_matches, standings, pts, grp, fixtures, target_date, top_n, next
                     "reqib": opp_today,
                     "reqib_yeri": rk(opp_today, tkey) or "",
                     "reqib_xal": pts.get(norm(opp_today), ""),
+                    "wl": hf_t[0] if hf_t else "",
+                    "lw": hf_t[1] if hf_t else "",
+                    "reqib_wl": hf_o[0] if hf_o else "",
+                    "reqib_lw": hf_o[1] if hf_o else "",
                     "tarix": target_date.strftime("%Y-%m-%d"),
                     "link": (BASE + m.get("link", "")) if m.get("link", "").startswith("/") else m.get("link", ""),
                     "xal": pts.get(norm(team), ""),
@@ -382,12 +451,41 @@ FIX_JS = """(sel) => [...document.querySelectorAll(sel.match)].map(n => {
    }).filter(Boolean)"""
 
 
+HTFT_JS = """(sel) => {
+   const hdr = [...document.querySelectorAll('.ui-table__header *')]
+      .filter(e => e.childElementCount === 0).map(e => e.textContent.trim()).filter(Boolean);
+   const rows = [...document.querySelectorAll(sel.row)].map(r => {
+      const b = r.querySelector(sel.team);
+      if (!b) return null;
+      const vals = [...r.querySelectorAll("[class*='table__cell--value']")].map(x => x.textContent.trim());
+      return [b.textContent.trim(), vals];
+   }).filter(Boolean);
+   return {hdr: hdr, rows: rows};
+}"""
+
+
+async def get_htft(page):
+    """Cedvel sehifesinde 'HT/FT' tabina kecib W/L ve L/W saylarini oxuyur."""
+    try:
+        tab = page.get_by_text("HT/FT", exact=True)
+        if not await tab.count():
+            return {}, "HT/FT tabi tapilmadi"
+        await tab.first.click(timeout=3000)
+        await page.wait_for_timeout(1200)
+        res = await page.evaluate(HTFT_JS, SEL)
+        return parse_htft(res)
+    except Exception as e:
+        return {}, f"xeta: {e}"
+
+
 async def get_standings(page, league_url):
     url = BASE + league_url.rstrip("/") + "/standings/"
     if not await goto(page, url, SEL["row"]):
-        return {}, {}, {}
+        return {}, {}, {}, {}, ""
     rows = await page.evaluate(STAND_JS, SEL)
-    return build_table(rows)
+    table, pts, grp = build_table(rows)
+    htft, dbg = await get_htft(page) if table else ({}, "")
+    return table, pts, grp, htft, dbg
 
 
 async def more_fixtures(page, want=90, clicks=3):
@@ -421,9 +519,9 @@ async def fetch_league(pool, lurl, deadline):
         return None
     page = await pool.get()
     try:
-        standings, pts, grp = await get_standings(page, lurl)
+        standings, pts, grp, htft, dbg = await get_standings(page, lurl)
         fixtures = await get_fixtures(page, lurl) if standings else []
-        return standings, pts, grp, fixtures
+        return standings, pts, grp, htft, fixtures, dbg
     except Exception as e:
         return ("ERR", str(e))
     finally:
@@ -465,7 +563,7 @@ def plan_days(args):
 
 
 FIELDS = ["tarix", "uygunluq", "liqa", "vaxt", "oyun", "komanda", "komandanin_yeri", "xal", "qalib_yer",
-          "reqib", "reqib_yeri", "reqib_xal",
+          "reqib", "reqib_yeri", "reqib_xal", "wl", "lw", "reqib_wl", "reqib_lw",
           "novbeti_oyunlarin_yeri", "novbeti_top_reqib", "detal", "link"]
 
 
@@ -492,6 +590,9 @@ async def run(args, offsets):
     t0 = time.monotonic()
     deadline = t0 + args.max_minutes * 60
     cache = {}
+    excludes = load_excludes()
+    if excludes:
+        print(f"exclude.txt: {len(excludes)} soz: {excludes}")
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=not args.show)
         ctx = await browser.new_context(
@@ -532,7 +633,10 @@ async def run(args, offsets):
                     leagues.setdefault(m["league_url"], []).append(m)
                 else:
                     dropped += 1
-            print(f"{len(leagues)} liqa (linki olmadigi ucun atilan oyun: {dropped})")
+            skipped = [u for u, ms_ in leagues.items() if is_excluded(ms_[0]["league"], u, excludes)]
+            for u in skipped:
+                del leagues[u]
+            print(f"{len(leagues)} liqa (linki olmadigi ucun atilan oyun: {dropped}; exclude.txt ile cixarilan liqa: {len(skipped)})")
 
             for lurl in leagues:
                 if lurl not in cache:
@@ -542,26 +646,29 @@ async def run(args, offsets):
                 print("[vaxt limiti] bu gun tam deyil, yazilmadi (novbeti run davam edecek).")
                 break
 
-            all_hits, undated_shown = [], 0
+            all_hits, undated_shown, htft_shown = [], 0, 0
             for i, (lurl, ms) in enumerate(leagues.items(), 1):
                 name = ms[0]["league"]
                 r = results[lurl]
                 if r and r[0] == "ERR":
                     print(f"[{i}/{len(leagues)}] {name} ... xeta: {r[1]}")
                     continue
-                standings, pts, grp, fixtures = r
+                standings, pts, grp, htft, fixtures, hdbg = r
                 if not standings:
                     print(f"[{i}/{len(leagues)}] {name} ... cedvel yoxdur (kubok/turnir?) - kecildi")
                     continue
                 dated = sum(1 for f in fixtures if parse_dm(f["time"]))
                 ngrp = len(set(grp.values()))
                 line = (f"[{i}/{len(leagues)}] {name} ... [cedvel:{len(standings)} komanda, qrup:{ngrp}, xal:{len(pts)}, "
-                        f"fixtures:{len(fixtures)}, tarixli:{dated}] ")
+                        f"fixtures:{len(fixtures)}, tarixli:{dated}, htft:{len(htft)}] ")
+                if hdbg and htft_shown < 3:
+                    htft_shown += 1
+                    line += f"\n   [diaq] HT/FT: {hdbg}\n   "
                 if dated < len(fixtures) and undated_shown < 2:
                     undated_shown += 1
                     smp = [f.get("raw", "") for f in fixtures if not parse_dm(f["time"])][:3]
                     line += f"\n   [diaq] tarixsiz numune: {smp}\n   "
-                hits = analyse(ms, standings, pts, grp, fixtures, target, args.top, args.next, args.min_hits, args.gap)
+                hits = analyse(ms, standings, pts, grp, htft, fixtures, target, args.top, args.next, args.min_hits, args.gap, args.core)
                 all_hits += hits
                 print(line + f"{len(hits)} uygun")
             write_and_print(target, all_hits)
@@ -580,23 +687,4 @@ def main():
     ap.add_argument("--max-minutes", type=float, default=110, dest="max_minutes",
                     help="bu vaxtdan sonra yeni gune/liqaya baslama (default 110)")
     ap.add_argument("--top", type=int, default=4, help="ilk nece yer (default 4)")
-    ap.add_argument("--next", type=int, default=4, help="novbeti nece oyuna baxsin (default 4)")
-    ap.add_argument("--min", type=int, default=2, dest="min_hits",
-                    help="en azi nece ferqli top komanda ile oynasin (default 2: 1/4 verilmir)")
-    ap.add_argument("--gap", action="store_true",
-                    help="test: ardicil/ilk oyundan baslama sertini sondur")
-    ap.add_argument("--show", action="store_true", help="brauzeri goster")
-    ap.add_argument("--any", action="store_true", help="(kohne, tesiri yoxdur)")
-    args = ap.parse_args()
-
-    offsets = plan_days(args)
-    if not offsets:
-        print("Skan lazim deyil: blokun butun gunleri artiq var.")
-        return 0
-    print(f"Skan olunacaq gun ofsetleri: {offsets}")
-    asyncio.run(run(args, offsets))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    ap.add_argument("--next", type=int, default=4,
