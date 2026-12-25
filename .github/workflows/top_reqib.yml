@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 125
         run: |
-          python -u sabah_top_reqib.py --auto --block 3 --workers 4 --max-minutes 110 --top 4 --next 4 --min 2 2>&1 | tee log.txt
+          python -u sabah_top_reqib.py --auto --block 3 --workers 4 --max-minutes 110 --top 4 --next 4 --core 3 2>&1 | tee log.txt
 
       - name: CSV-ni JSON-a cevir
         run: |
