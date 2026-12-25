@@ -1,6 +1,15 @@
-Skan lazim deyil: blokun butun gunleri artiq var.
-Yoxlanacaq setir: 1
+  File "/home/runner/work/Statistika_V2/Statistika_V2/sabah_top_reqib.py", line 690
+    ap.add_argument("--next", type=int, default=4,
+                   ^
+SyntaxError: '(' was never closed
+Yoxlanacaq setir: 30
 [diaq] https://www.flashscore.com/match/football/fc-felgueiras-8AHslu7F/leiria-AceEgPi5/?mid=SO6P5PaT
    wrapper='-' status='' start='10.02.2027 22:00'
    -> {'start_time': '22:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 0 / 1 sehife. Yenilenen fayl: 1
+[diaq] https://www.flashscore.com/match/football/northern-city-GSE5g2jQ/wa-power-E3ftm0Tg/?mid=dzoT2Eu2
+   wrapper='1-0' status='Finished' start='25.12.2026 19:00'
+   -> {'start_time': '19:00', 'status': 'Finished', 'ft': '1-0', 'ht': '0-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/sahdag-qusar-4SBRVnYI/zaqatala-pfk-6m4tx5iO/?mid=IHc7CTZ9
+   wrapper='0-3' status='Finished' start='25.12.2026 14:00'
+   -> {'start_time': '14:00', 'status': 'Finished', 'ft': '0-3', 'ht': '0-2', 'done': True}
+Bitmis oyun neticesi tapildi: 4 / 29 sehife. Yenilenen fayl: 3
