@@ -1,9 +1,15 @@
-  File "/home/runner/work/Statistika_V2/Statistika_V2/sabah_top_reqib.py", line 690
-    ap.add_argument("--next", type=int, default=4,
-                   ^
-SyntaxError: '(' was never closed
-Yoxlanacaq setir: 1
-[diaq] https://www.flashscore.com/match/football/fc-felgueiras-8AHslu7F/leiria-AceEgPi5/?mid=SO6P5PaT
-   wrapper='-' status='' start='10.02.2027 22:00'
-   -> {'start_time': '22:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 0 / 1 sehife. Yenilenen fayl: 1
+  File "/home/runner/work/Statistika_V2/Statistika_V2/sabah_top_reqib.py", line 387
+    await
+         ^
+SyntaxError: invalid syntax
+Yoxlanacaq setir: 19
+[diaq] https://www.flashscore.com/match/football/al-afreeki-4UpEbSrS/al-hilal-benghazi-pC8f0aG3/?mid=nJOY7nm3
+   wrapper='1-1' status='Finished' start='26.12.2026 17:00'
+   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '1-1', 'ht': '', 'done': True}
+[diaq] https://www.flashscore.com/match/football/carmarthen-town-tfcgsUrN/pontardawe-4li9Uutl/?mid=jslySucU
+   wrapper='3-2' status='Finished' start='26.12.2026 18:00'
+   -> {'start_time': '18:00', 'status': 'Finished', 'ft': '3-2', 'ht': '3-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/bylis-OQmhWBVP/korabi-peshkopi-M5I8JbRT/?mid=dQP1ckhD
+   wrapper='2-0' status='Finished' start='26.12.2026 16:30'
+   -> {'start_time': '16:30', 'status': 'Finished', 'ft': '2-0', 'ht': '1-0', 'done': True}
+Bitmis oyun neticesi tapildi: 19 / 19 sehife. Yenilenen fayl: 1
