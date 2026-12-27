@@ -194,11 +194,16 @@ def analyse(day_matches, standings, pts, grp, fixtures, target_date, top_n, next
                     seq.append(str(rank))
                 else:
                     seq.append("-")
+            # seriya ILK oyundan baslayir ve ilk fasilede KESILIR: fasileden sonrakilar
+            # gosterilmir ve sayilmir (1,2,-,3 -> 1,2,-,- ; -,2,3,- verilmir)
+            if not allow_gap:
+                n = seq.index("-") if "-" in seq else len(seq)
+                seq[n:] = ["-"] * (len(seq) - n)
+                tops = tops[:n]
+                ranks = {int(x) for x in seq[:n]}
+                for d in detal[n:]:
+                    d["rank"] = None
             count = len(ranks)  # nece ferqli top komanda ile oynayacaq (rankin sirasi vacib deyil)
-            # novbeti ILK oyun top komanda ile olmalidir; sonrakilarda fasile ola biler
-            # (1,-,-,- / 1,2,-,3 olar; -,2,3,- olmaz)
-            if not allow_gap and seq[:1] == ["-"]:
-                continue
             # en azi bir reqib ilk core_n yerden olmalidir (yalniz 4-cu yerle oynayan komanda verilmir)
             if ranks and min(ranks) > core_n:
                 continue
