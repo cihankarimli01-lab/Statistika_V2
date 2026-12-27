@@ -384,4 +384,271 @@ async def get_day_matches(page, days_ahead):
             await page.wait_for_timeout(2500)
             await click_day_arrow(page, "prev")
             await page.wait_for_timeout(2500)
-            await
+            await page.wait_for_selector(SEL["match"], timeout=30000)
+        except Exception:
+            pass
+
+    for _ in range(days_ahead):
+        await click_day_arrow(page, "next")
+        await page.wait_for_timeout(2500)
+        await page.wait_for_selector(SEL["match"], timeout=30000)
+    opened = await expand_collapsed(page)
+    c1 = await page.locator(SEL["match"]).count()
+    await settle(page)
+    opened += await expand_collapsed(page)
+    await settle(page, 4)
+    c2 = await page.locator(SEL["match"]).count()
+    print(f"[diaq] oyun sayi: ilk={c0}, acmadan sonra={c1}, sonda={c2}, acilan bagli liqa={opened}")
+
+    res = await page.evaluate(DAY_JS, SEL)
+    print(f"[diaq] liqa basliqlari: {res['headers']}, linki tapilmayan: {res['nolink']}, oyun: {len(res['matches'])}")
+    if res["nolink_names"]:
+        print("[diaq] linki tapilmayan liqalar:", res["nolink_names"])
+    for k, inf in enumerate(res["infos"], 1):
+        print(f"[diaq] B{k}: {inf['name']} | {inf['url']} | oyun:{inf['count']}")
+    return res["matches"]
+
+
+STAND_JS = """(sel) => {
+   const tables = [...document.querySelectorAll('.ui-table')];
+   return [...document.querySelectorAll(sel.row)].map(r => {
+      const a = r.querySelector(sel.rank), b = r.querySelector(sel.team);
+      if (!(a && b)) return null;
+      const p = r.querySelector("[class*='table__cell--points']");
+      const vals = [...r.querySelectorAll("[class*='table__cell--value']")].map(x => x.textContent.trim());
+      const t = r.closest('.ui-table');
+      return [a.textContent.trim(), b.textContent.trim(), p ? p.textContent.trim() : '', vals, t ? tables.indexOf(t) : 0];
+   }).filter(Boolean);
+}"""
+
+FIX_JS = """(sel) => [...document.querySelectorAll(sel.match)].map(n => {
+      const h = n.querySelector(sel.home), w = n.querySelector(sel.away),
+            t = n.querySelector(sel.time);
+      return h && w ? {home: h.textContent.trim(), away: w.textContent.trim(),
+                       raw: n.textContent.trim().replace(/\\s+/g, ' ').slice(0, 90),
+                       time: (t && t.textContent.trim()) || ((n.textContent.match(/[0-9]{1,2}[.][0-9]{1,2}[.]/) || [''])[0])} : null;
+   }).filter(Boolean)"""
+
+
+async def get_standings(page, league_url):
+    url = BASE + league_url.rstrip("/") + "/standings/"
+    if not await goto(page, url, SEL["row"]):
+        return {}, {}, {}
+    rows = await page.evaluate(STAND_JS, SEL)
+    return build_table(rows)
+
+
+async def more_fixtures(page, want=90, clicks=3):
+    """Siyahi qisadirsa (4 oyun ireli baxmaq ucun) 'Show more matches' duymesini bas."""
+    for _ in range(clicks):
+        n = await page.locator(SEL["match"]).count()
+        if n >= want:
+            break
+        btn = page.locator("a:has-text('Show more matches'), button:has-text('Show more matches')")
+        if not await btn.count():
+            break
+        try:
+            await btn.first.click(timeout=2000)
+        except Exception:
+            break
+        await page.wait_for_timeout(700)
+
+
+async def get_fixtures(page, league_url):
+    url = BASE + league_url.rstrip("/") + "/fixtures/"
+    if not await goto(page, url, SEL["match"]):
+        return []
+    await more_fixtures(page)
+    await settle(page, 3, 500)
+    return await page.evaluate(FIX_JS, SEL)
+
+
+async def fetch_league(pool, lurl, deadline):
+    """Bir liqanin cedvel + fixtures melumatini ceker (paralel isleyen sehifelerden biri ile)."""
+    if time.monotonic() > deadline:
+        return None
+    page = await pool.get()
+    try:
+        standings, pts, grp = await get_standings(page, lurl)
+        fixtures = await get_fixtures(page, lurl) if standings else []
+        return standings, pts, grp, fixtures
+    except Exception as e:
+        return ("ERR", str(e))
+    finally:
+        pool.put_nowait(page)
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def plan_days(args):
+    """--auto: bu gunden baslayaraq --block gunluk pencerede (bu gun + sonraki gunler)
+    hele skan olunmamis gunleri tapir. Her run-da pencere 3 gunu orter."""
+    if not args.auto:
+        return [args.days]
+    today = datetime.now(ZoneInfo("Asia/Baku")).date()
+    have = set(load_json("docs/data/index.json", []))
+    offs = [o for o in range(args.block) if (today + timedelta(days=o)).isoformat() not in have]
+    print(f"[plan] bugun={today}, movcud gunler={sorted(have)[-6:]}, skan olunacaq ofsetler={offs}")
+    return offs
+
+
+FIELDS = ["tarix", "uygunluq", "liqa", "vaxt", "oyun", "komanda", "komandanin_yeri", "xal", "qalib_yer",
+          "reqib", "reqib_yeri", "reqib_xal",
+          "novbeti_oyunlarin_yeri", "novbeti_top_reqib", "detal", "link"]
+
+
+def write_and_print(target, all_hits):
+    all_hits.sort(key=lambda h: (-h["say"], h["liqa"], h["vaxt"]))
+    fn = f"top_reqib_{target:%Y-%m-%d}.csv"
+    with open(fn, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(all_hits)
+    print("\n=== NETICE ===")
+    last = None
+    for h in all_hits:
+        if h["uygunluq"] != last:
+            last = h["uygunluq"]
+            print(f"\n--- {last} top komanda ile ({target:%Y-%m-%d}) ---")
+        print(f"{h['tarix']} | {h['liqa']} | {h['vaxt']} | {h['oyun']}\n   -> {h['komanda']} "
+              f"({h['komandanin_yeri']}, xal {h['xal']}, qalib olsa {h['qalib_yer']}): "
+              f"yerler [{h['novbeti_oyunlarin_yeri']}] {h['novbeti_top_reqib']}")
+    print(f"\nCemi {len(all_hits)} uygun. Fayl: {fn}")
+
+
+async def run(args, offsets):
+    t0 = time.monotonic()
+    deadline = t0 + args.max_minutes * 60
+    cache = {}
+    prev_ids = set()
+    excludes = load_excludes()
+    if excludes:
+        print(f"exclude.txt: {len(excludes)} soz: {excludes}")
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=not args.show)
+        ctx = await browser.new_context(
+            locale="en-GB",
+            timezone_id="Asia/Baku",
+            viewport={"width": 1400, "height": 900},
+        )
+
+        async def route(r):
+            u = r.request.url
+            if r.request.resource_type in ("image", "media", "font") or any(b in u for b in BLOCK_ADS):
+                await r.abort()
+            else:
+                await r.continue_()
+
+        await ctx.route("**/*", route)
+        main_page = await ctx.new_page()
+        pool = asyncio.Queue()
+        for _ in range(max(1, args.workers)):
+            pool.put_nowait(await ctx.new_page())
+
+        for off in offsets:
+            if time.monotonic() > deadline:
+                print("[vaxt limiti] qalan gunler novbeti run-a qaldi.")
+                break
+            target = datetime.now(ZoneInfo("Asia/Baku")) + timedelta(days=off)
+            print(f"\n########## {target:%Y-%m-%d} (ofset {off}) | kecen vaxt: {(time.monotonic() - t0) / 60:.1f} dq ##########")
+            matches = None
+            for attempt in (1, 2):
+                try:
+                    matches = await get_day_matches(main_page, off)
+                    break
+                except Exception as e:
+                    print(f"[xeta] gun siyahisi oxunmadi (cehd {attempt}/2): {e}")
+            if matches is None:
+                continue
+            ids = {m["id"] for m in matches if m.get("id")}
+            if prev_ids and ids and len(ids & prev_ids) / max(1, len(ids)) > 0.8:
+                print("[xeta] gun naviqasiyasi islemeyib (oyunlar evvelki gunle eynidir) - bu gun yazilmadi.")
+                continue
+            prev_ids = ids or prev_ids
+            print(f"{target:%d.%m.%Y}: {len(matches)} oyun tapildi")
+
+            leagues, dropped = {}, 0
+            for m in matches:
+                if m["league_url"]:
+                    leagues.setdefault(m["league_url"], []).append(m)
+                else:
+                    dropped += 1
+            skipped = [u for u, ms_ in leagues.items() if is_excluded(ms_[0]["league"], u, excludes)]
+            for u in skipped:
+                del leagues[u]
+            print(f"{len(leagues)} liqa (linki olmadigi ucun atilan oyun: {dropped}; exclude.txt ile cixarilan liqa: {len(skipped)})")
+
+            for lurl in leagues:
+                if lurl not in cache:
+                    cache[lurl] = asyncio.create_task(fetch_league(pool, lurl, deadline))
+            results = {lurl: await cache[lurl] for lurl in leagues}
+            if any(r is None for r in results.values()):
+                print("[vaxt limiti] bu gun tam deyil, yazilmadi (novbeti run davam edecek).")
+                break
+
+            all_hits, undated_shown = [], 0
+            for i, (lurl, ms) in enumerate(leagues.items(), 1):
+                name = ms[0]["league"]
+                r = results[lurl]
+                if r and r[0] == "ERR":
+                    print(f"[{i}/{len(leagues)}] {name} ... xeta: {r[1]}")
+                    continue
+                standings, pts, grp, fixtures = r
+                if not standings:
+                    print(f"[{i}/{len(leagues)}] {name} ... cedvel yoxdur (kubok/turnir?) - kecildi")
+                    continue
+                dated = sum(1 for f in fixtures if parse_dm(f["time"]))
+                ngrp = len(set(grp.values()))
+                line = (f"[{i}/{len(leagues)}] {name} ... [cedvel:{len(standings)} komanda, qrup:{ngrp}, xal:{len(pts)}, "
+                        f"fixtures:{len(fixtures)}, tarixli:{dated}] ")
+                if dated < len(fixtures) and undated_shown < 2:
+                    undated_shown += 1
+                    smp = [f.get("raw", "") for f in fixtures if not parse_dm(f["time"])][:3]
+                    line += f"\n   [diaq] tarixsiz numune: {smp}\n   "
+                hits = analyse(ms, standings, pts, grp, fixtures, target, args.top, args.next, args.min_hits, args.gap, args.core)
+                all_hits += hits
+                print(line + f"{len(hits)} uygun")
+            write_and_print(target, all_hits)
+
+        await browser.close()
+    print(f"\nCemi vaxt: {(time.monotonic() - t0) / 60:.1f} deqiqe")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=1, help="0=bu gun, 1=sabah")
+    ap.add_argument("--auto", action="store_true",
+                    help="bu gunden baslayaraq --block gunluk pencerede hele olmayan gunleri skan et")
+    ap.add_argument("--block", type=int, default=3, help="--auto zamani pencerenin gun sayi (default 3)")
+    ap.add_argument("--workers", type=int, default=4, help="paralel sehife sayi (default 4)")
+    ap.add_argument("--max-minutes", type=float, default=110, dest="max_minutes",
+                    help="bu vaxtdan sonra yeni gune/liqaya baslama (default 110)")
+    ap.add_argument("--top", type=int, default=4, help="ilk nece yer (default 4)")
+    ap.add_argument("--next", type=int, default=4, help="novbeti nece oyuna baxsin (default 4)")
+    ap.add_argument("--min", type=int, default=1, dest="min_hits",
+                    help="en azi nece ferqli top komanda ile oynasin (default 1)")
+    ap.add_argument("--core", type=int, default=3,
+                    help="reqiblerden en azi biri ilk bu qeder yerden olmalidir (default 3: yalniz 4-cu yerle oynayan verilmir)")
+    ap.add_argument("--gap", action="store_true",
+                    help="test: ardicil/ilk oyundan baslama sertini sondur")
+    ap.add_argument("--show", action="store_true", help="brauzeri goster")
+    ap.add_argument("--any", action="store_true", help="(kohne, tesiri yoxdur)")
+    args = ap.parse_args()
+
+    offsets = plan_days(args)
+    if not offsets:
+        print("Skan lazim deyil: pencerenin butun gunleri artiq var.")
+        return 0
+    print(f"Skan olunacaq gun ofsetleri: {offsets}")
+    asyncio.run(run(args, offsets))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
