@@ -1,3 +1,104 @@
-[plan] bugun=2026-12-28, movcud gunler=['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], skan olunacaq ofsetler=[]
-Skan lazim deyil: pencerenin butun gunleri artiq var.
-Yenilenecek netice yoxdur.
+[plan] bugun=2026-12-29, movcud gunler=['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'], skan olunacaq ofsetler=[2]
+Skan olunacaq gun ofsetleri: [2]
+exclude.txt: 25 soz: ['aruba', 'gabon', 'india iwl women', 'sudan premier league', 'congo dr ligue 1', 'suriname sml', 'gamma ethniki', 'europe premier league international cup', 'cameroon elite two', 'syria premier league', 'ghana division one league', 'dr congo ligue 1', 'republic of the congo ligue 1', 'taiwan mulan football league women', 'singapore premier league 2', 'benin ligue 1', 'cambodia cpl', 'italy serie b women', 'italy serie d', 'nigeria npfl', 'thailand thai league 2', 'armenia premier league', 'belgium 1st national women', 'belgium second amateur division group vfv a', 'senegal']
+
+########## 2026-12-31 (ofset 2) | kecen vaxt: 0.0 dq ##########
+[diaq] oyun sayi: ilk=88, acmadan sonra=53, sonda=53, acilan bagli liqa=2
+[diaq] liqa basliqlari: 24, linki tapilmayan: 0, oyun: 53
+[diaq] B1: ENGLAND Premier League | /football/england/premier-league/ | oyun:2
+[diaq] B2: AUSTRALIA A-League | /football/australia/a-league/ | oyun:1
+[diaq] B3: AUSTRALIA A-League Women | /football/australia/a-league-women/ | oyun:1
+[diaq] B4: COSTA RICA Primera Division - Apertura - Final | /football/costa-rica/primera-division/ | oyun:1
+[diaq] B5: DR CONGO Ligue 1 | /football/dr-congo/ligue-1/ | oyun:1
+[diaq] B6: EGYPT Egypt Cup | /football/egypt/egypt-cup/ | oyun:2
+[diaq] B7: IRAQ Stars League | /football/iraq/stars-league/ | oyun:4
+[diaq] B8: ISRAEL Liga Alef South | /football/israel/liga-alef-south/ | oyun:3
+[diaq] B9: JORDAN Premier League | /football/jordan/premier-league/ | oyun:1
+[diaq] B10: LIBYA Premier League | /football/libya/premier-league/ | oyun:3
+[diaq] B11: MAURITANIA Ligue 1 | /football/mauritania/ligue-1/ | oyun:3
+[diaq] B12: MOROCCO Botola Pro | /football/morocco/botola-pro/ | oyun:2
+[diaq] B13: NORTHERN IRELAND NIFL Championship | /football/northern-ireland/nifl-championship/ | oyun:2
+[diaq] B14: OMAN Professional League | /football/oman/professional-league/ | oyun:2
+[diaq] B15: PORTUGAL Liga Portugal | /football/portugal/liga-portugal/ | oyun:1
+[diaq] B16: PORTUGAL Liga Portugal 2 | /football/portugal/liga-portugal-2/ | oyun:1
+[diaq] B17: PORTUGAL Taça de Portugal | /football/portugal/taca-de-portugal/ | oyun:1
+[diaq] B18: RWANDA Premier League | /football/rwanda/premier-league/ | oyun:1
+[diaq] B19: SAUDI ARABIA Saudi Professional League | /football/saudi-arabia/saudi-professional-league/ | oyun:3
+[diaq] B20: SYRIA Premier League | /football/syria/premier-league/ | oyun:1
+[diaq] B21: TANZANIA Ligi Kuu Bara | /football/tanzania/ligi-kuu-bara/ | oyun:3
+[diaq] B22: WALES Cymru Premier | /football/wales/cymru-premier/ | oyun:4
+[diaq] B23: WORLD Friendly International | /football/world/friendly-international/ | oyun:1
+[diaq] B24: WORLD Club Friendly | /football/world/club-friendly/ | oyun:9
+31.12.2026: 53 oyun tapildi
+22 liqa (linki olmadigi ucun atilan oyun: 0; exclude.txt ile cixarilan liqa: 2)
+[1/22] ENGLAND Premier League ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:120, tarixli:26] 
+   [diaq] tarixsiz numune: ['EvertonAston Villa', 'NottinghamHull', 'SunderlandLiverpool']
+   1 uygun
+[2/22] AUSTRALIA A-League ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:105, tarixli:39] 
+   [diaq] tarixsiz numune: ['Auckland FCPerth Glory', 'Macarthur FCAdelaide United', 'Melbourne VictorySydney FC']
+   2 uygun
+[3/22] AUSTRALIA A-League Women ... [cedvel:11 komanda, qrup:1, xal:11, fixtures:67, tarixli:29] 0 uygun
+[4/22] COSTA RICA Primera Division - Apertura - Final ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:92, tarixli:35] 1 uygun
+[5/22] EGYPT Egypt Cup ... cedvel yoxdur (kubok/turnir?) - kecildi
+[6/22] IRAQ Stars League ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:120, tarixli:37] 3 uygun
+[7/22] ISRAEL Liga Alef South ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:112, tarixli:35] 1 uygun
+[8/22] JORDAN Premier League ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:5, tarixli:5] 0 uygun
+[9/22] LIBYA Premier League ... [cedvel:28 komanda, qrup:2, xal:28, fixtures:52, tarixli:29] 0 uygun
+[10/22] MAURITANIA Ligue 1 ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:12, tarixli:12] 1 uygun
+[11/22] MOROCCO Botola Pro ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:12, tarixli:12] 1 uygun
+[12/22] NORTHERN IRELAND NIFL Championship ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:66, tarixli:27] 0 uygun
+[13/22] OMAN Professional League ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:13, tarixli:13] 0 uygun
+[14/22] PORTUGAL Liga Portugal ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:114, tarixli:35] 0 uygun
+[15/22] PORTUGAL Liga Portugal 2 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:115, tarixli:25] 0 uygun
+[16/22] PORTUGAL Taça de Portugal ... cedvel yoxdur (kubok/turnir?) - kecildi
+[17/22] RWANDA Premier League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:111, tarixli:25] 0 uygun
+[18/22] SAUDI ARABIA Saudi Professional League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:117, tarixli:26] 0 uygun
+[19/22] TANZANIA Ligi Kuu Bara ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:113, tarixli:27] 1 uygun
+[20/22] WALES Cymru Premier ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:72, tarixli:28] 0 uygun
+[21/22] WORLD Friendly International ... cedvel yoxdur (kubok/turnir?) - kecildi
+[22/22] WORLD Club Friendly ... cedvel yoxdur (kubok/turnir?) - kecildi
+
+=== NETICE ===
+
+--- 3 / 4 top komanda ile (2026-12-31) ---
+2026-12-31 | ISRAEL Liga Alef South | 20:15 | Ironi Beit Shemesh - H. Marmorek
+   -> H. Marmorek (15, xal 17, qalib olsa 14-15): yerler [4,3,1,-] Hapoel Hadera (4-ci yer, qonaq, 09.01.) | Holon Yermiyahu (3-ci yer, ev, ) | Ramat Hasharon (1-ci yer, qonaq, )
+
+--- 2 / 4 top komanda ile (2026-12-31) ---
+2026-12-31 | IRAQ Stars League | 18:00 | Duhok - Al Kahraba
+   -> Duhok (7, xal 27, qalib olsa 3-4): yerler [4,2,-,-] Newroz (4-ci yer, ev, 15.01.) | Al Zawraa (2-ci yer, qonaq, )
+
+--- 1 / 4 top komanda ile (2026-12-31) ---
+2026-12-31 | AUSTRALIA A-League | 12:00 | Central Coast Mariners - Melbourne City
+   -> Central Coast Mariners (10, xal 6, qalib olsa 8-9): yerler [1,-,-,-] WS Wanderers (1-ci yer, ev, 08.01.)
+2026-12-31 | AUSTRALIA A-League | 12:00 | Central Coast Mariners - Melbourne City
+   -> Melbourne City (5, xal 14, qalib olsa 1-2): yerler [2,-,-,-] Wellington Phoenix (2-ci yer, ev, 10.01.)
+2026-12-31 | COSTA RICA Primera Division - Apertura - Final | 06:00 | Cartagines - Saprissa
+   -> Saprissa (6, xal 0, qalib olsa 1): yerler [2,-,-,-] Cartagines (2-ci yer, ev, 04.01.)
+2026-12-31 | ENGLAND Premier League | 00:15 | Ipswich - Chelsea
+   -> Ipswich (20, xal 13, qalib olsa 16-17): yerler [1,-,-,-] Arsenal (1-ci yer, qonaq, 02.01.)
+2026-12-31 | IRAQ Stars League | 18:00 | Duhok - Al Kahraba
+   -> Al Kahraba (15, xal 20, qalib olsa 11-12): yerler [1,-,-,-] Al Karma (1-ci yer, qonaq, 15.01.)
+2026-12-31 | IRAQ Stars League | 20:00 | Naft Missan - Karbala
+   -> Naft Missan (19, xal 14, qalib olsa 17): yerler [2,-,-,-] Al Zawraa (2-ci yer, ev, 12.01.)
+2026-12-31 | MAURITANIA Ligue 1 |  | Nouakchott Academy - Douane
+   -> Nouakchott Academy (10, xal 13, qalib olsa 6-8): yerler [2,-] Chemal (2-ci yer, ev, 04.01.)
+2026-12-31 | MOROCCO Botola Pro | 00:00 | Berkane - FUS Rabat
+   -> FUS Rabat (10, xal 14, qalib olsa 5): yerler [3] FAR Rabat (3-ci yer, ev, 04.01.)
+2026-12-31 | TANZANIA Ligi Kuu Bara |  | Coastal Union - Mbeya City
+   -> Mbeya City (8, xal 18, qalib olsa 5): yerler [2,-,-,-] Simba (2-ci yer, qonaq, 04.01.)
+
+Cemi 11 uygun. Fayl: top_reqib_2026-12-31.csv
+
+Cemi vaxt: 1.4 deqiqe
+Yoxlanacaq setir: 49
+[diaq] https://www.flashscore.com/match/football/braintree-bBIP6pm3/folkestone-bwuWzScC/?mid=bkzSUsmp
+   wrapper='2-1' status='Finished' start='28.12.2026 19:00'
+   -> {'start_time': '19:00', 'status': 'Finished', 'ft': '2-1', 'ht': '1-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/halifax-nXxWpLmT/scunthorpe-r5LLTyT3/?mid=0xyKCe3E
+   wrapper='1-2' status='Finished' start='28.12.2026 19:00'
+   -> {'start_time': '19:00', 'status': 'Finished', 'ft': '1-2', 'ht': '0-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/bombada-IHcr3T95/hawks-CMfpwOyI/?mid=QBpw363m
+   wrapper='2-0' status='Finished' start='28.12.2026 20:00'
+   -> {'start_time': '20:00', 'status': 'Finished', 'ft': '2-0', 'ht': '0-0', 'done': True}
+Bitmis oyun neticesi tapildi: 31 / 46 sehife. Yenilenen fayl: 2
