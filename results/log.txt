@@ -1,7 +1,240 @@
-[plan] bugun=2027-01-01, movcud gunler=['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'], skan olunacaq ofsetler=[]
-Skan lazim deyil: pencerenin butun gunleri artiq var.
-Yoxlanacaq setir: 1
+[plan] bugun=2027-01-02, movcud gunler=['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'], skan olunacaq ofsetler=[2]
+Skan olunacaq gun ofsetleri: [2]
+exclude.txt: 25 soz: ['aruba', 'gabon', 'india iwl women', 'sudan premier league', 'congo dr ligue 1', 'suriname sml', 'gamma ethniki', 'europe premier league international cup', 'cameroon elite two', 'syria premier league', 'ghana division one league', 'dr congo ligue 1', 'republic of the congo ligue 1', 'taiwan mulan football league women', 'singapore premier league 2', 'benin ligue 1', 'cambodia cpl', 'italy serie b women', 'italy serie d', 'nigeria npfl', 'thailand thai league 2', 'armenia premier league', 'belgium 1st national women', 'belgium second amateur division group vfv a', 'senegal']
+
+########## 2027-01-04 (ofset 2) | kecen vaxt: 0.0 dq ##########
+[diaq] oyun sayi: ilk=210, acmadan sonra=93, sonda=93, acilan bagli liqa=9
+[diaq] liqa basliqlari: 41, linki tapilmayan: 0, oyun: 93
+[diaq] B1: SPAIN LaLiga | /football/spain/laliga/ | oyun:1
+[diaq] B2: ALGERIA Ligue 1 | /football/algeria/ligue-1/ | oyun:2
+[diaq] B3: BRAZIL Cearense | /football/brazil/cearense/ | oyun:1
+[diaq] B4: BRAZIL Goiano | /football/brazil/goiano/ | oyun:1
+[diaq] B5: BRAZIL Mineiro | /football/brazil/mineiro/ | oyun:1
+[diaq] B6: BRAZIL Pernambucano - Second stage | /football/brazil/pernambucano/ | oyun:3
+[diaq] B7: BRAZIL Copinha | /football/brazil/copinha/ | oyun:28
+[diaq] B8: COSTA RICA Primera Division - Apertura - Final | /football/costa-rica/primera-division/ | oyun:1
+[diaq] B9: CYPRUS Cyprus League | /football/cyprus/cyprus-league/ | oyun:1
+[diaq] B10: DR CONGO Ligue 1 | /football/dr-congo/ligue-1/ | oyun:1
+[diaq] B11: EGYPT Premier League | /football/egypt/premier-league/ | oyun:3
+[diaq] B12: EGYPT Division 2 A | /football/egypt/division-2-a/ | oyun:2
+[diaq] B13: FRANCE Ligue 2 | /football/france/ligue-2/ | oyun:3
+[diaq] B14: GHANA Division One League | /football/ghana/division-one-league/ | oyun:2
+[diaq] B15: INDIA IFL | /football/india/ifl/ | oyun:1
+[diaq] B16: INDIA IWL Women | /football/india/iwl-women/ | oyun:2
+[diaq] B17: ISRAEL Ligat ha'Al | /football/israel/ligat-ha-al/ | oyun:1
+[diaq] B18: ISRAEL Leumit League | /football/israel/leumit-league/ | oyun:3
+[diaq] B19: ITALY Serie C - Group B | /football/italy/serie-c-group-b/ | oyun:2
+[diaq] B20: ITALY Serie C - Group C | /football/italy/serie-c-group-c/ | oyun:3
+[diaq] B21: IVORY COAST Ligue 1 | /football/ivory-coast/ligue-1/ | oyun:1
+[diaq] B22: MALAYSIA Super League | /football/malaysia/super-league/ | oyun:1
+[diaq] B23: MAURITANIA Ligue 1 | /football/mauritania/ligue-1/ | oyun:2
+[diaq] B24: MOROCCO Botola Pro | /football/morocco/botola-pro/ | oyun:1
+[diaq] B25: MYANMAR M League | /football/myanmar/m-league/ | oyun:1
+[diaq] B26: PORTUGAL Liga Portugal | /football/portugal/liga-portugal/ | oyun:1
+[diaq] B27: PORTUGAL Liga Portugal 2 | /football/portugal/liga-portugal-2/ | oyun:1
+[diaq] B28: PORTUGAL Liga 3 | /football/portugal/liga-3/ | oyun:2
+[diaq] B29: SAUDI ARABIA Division 1 | /football/saudi-arabia/division-1/ | oyun:3
+[diaq] B30: SCOTLAND Highland League | /football/scotland/highland-league/ | oyun:1
+[diaq] B31: SENEGAL Ligue 1 | /football/senegal/ligue-1/ | oyun:1
+[diaq] B32: SIERRA LEONE Premier League | /football/sierra-leone/premier-league/ | oyun:1
+[diaq] B33: SPAIN LaLiga2 | /football/spain/laliga2/ | oyun:2
+[diaq] B34: SPAIN Primera RFEF - Group 1 | /football/spain/primera-rfef-group-1/ | oyun:1
+[diaq] B35: SPAIN Segunda RFEF - Group 1 | /football/spain/segunda-rfef-group-1/ | oyun:2
+[diaq] B36: SPAIN Tercera RFEF - Group 9 | /football/spain/tercera-rfef-group-9/ | oyun:1
+[diaq] B37: TANZANIA Ligi Kuu Bara | /football/tanzania/ligi-kuu-bara/ | oyun:1
+[diaq] B38: TURKEY Super Cup | /football/turkey/super-cup/ | oyun:1
+[diaq] B39: UNITED ARAB EMIRATES Pro League U23 | /football/united-arab-emirates/pro-league-u23/ | oyun:4
+[diaq] B40: WALES Cymru Premier | /football/wales/cymru-premier/ | oyun:1
+[diaq] B41: WORLD Club Friendly | /football/world/club-friendly/ | oyun:2
+04.01.2027: 93 oyun tapildi
+37 liqa (linki olmadigi ucun atilan oyun: 0; exclude.txt ile cixarilan liqa: 4)
+[1/37] SPAIN LaLiga ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:118, tarixli:37] 
+   [diaq] tarixsiz numune: ['Atl. MadridReal Sociedad', 'BetisDep. A Coruna', 'MalagaReal Madrid']
+   0 uygun
+[2/37] ALGERIA Ligue 1 ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:113, tarixli:36] 
+   [diaq] tarixsiz numune: ['OranMC Alger', 'RouissetKabylie', 'SaouraBiskra']
+   0 uygun
+[3/37] BRAZIL Cearense ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:45, tarixli:21] 0 uygun
+[4/37] BRAZIL Goiano ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:48, tarixli:22] 0 uygun
+[5/37] BRAZIL Mineiro ... [cedvel:12 komanda, qrup:2, xal:12, fixtures:36, tarixli:22] 0 uygun
+[6/37] BRAZIL Pernambucano - Second stage ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:45, tarixli:21] 4 uygun
+[7/37] BRAZIL Copinha ... [cedvel:128 komanda, qrup:32, xal:128, fixtures:130, tarixli:35] 43 uygun
+[8/37] COSTA RICA Primera Division - Apertura - Final ... [cedvel:10 komanda, qrup:1, xal:10, fixtures:91, tarixli:35] 0 uygun
+[9/37] CYPRUS Cyprus League ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:77, tarixli:37] 1 uygun
+[10/37] EGYPT Premier League ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:60, tarixli:38] 0 uygun
+[11/37] EGYPT Division 2 A ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:107, tarixli:37] 1 uygun
+[12/37] FRANCE Ligue 2 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:117, tarixli:38] 0 uygun
+[13/37] INDIA IFL ... [cedvel:11 komanda, qrup:1, xal:11, fixtures:53, tarixli:27] 1 uygun
+[14/37] ISRAEL Ligat ha'Al ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:70, tarixli:26] 1 uygun
+[15/37] ISRAEL Leumit League ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:99, tarixli:30] 3 uygun
+[16/37] ITALY Serie C - Group B ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:120, tarixli:37] 0 uygun
+[17/37] ITALY Serie C - Group C ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:116, tarixli:37] 1 uygun
+[18/37] IVORY COAST Ligue 1 ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:7, tarixli:7] 0 uygun
+[19/37] MALAYSIA Super League ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:67, tarixli:35] 1 uygun
+[20/37] MAURITANIA Ligue 1 ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:5, tarixli:5] 0 uygun
+[21/37] MOROCCO Botola Pro ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:8, tarixli:8] 0 uygun
+[22/37] MYANMAR M League ... [cedvel:12 komanda, qrup:1, xal:12, fixtures:65, tarixli:28] 0 uygun
+[23/37] PORTUGAL Liga Portugal ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:111, tarixli:36] 0 uygun
+[24/37] PORTUGAL Liga Portugal 2 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:111, tarixli:36] 1 uygun
+[25/37] PORTUGAL Liga 3 ... [cedvel:20 komanda, qrup:2, xal:20, fixtures:49, tarixli:37] 1 uygun
+[26/37] SAUDI ARABIA Division 1 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:106, tarixli:37] 0 uygun
+[27/37] SCOTLAND Highland League ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:112, tarixli:36] 0 uygun
+[28/37] SIERRA LEONE Premier League ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:23, tarixli:23] 0 uygun
+[29/37] SPAIN LaLiga2 ... [cedvel:22 komanda, qrup:1, xal:22, fixtures:121, tarixli:37] 1 uygun
+[30/37] SPAIN Primera RFEF - Group 1 ... [cedvel:20 komanda, qrup:1, xal:20, fixtures:111, tarixli:36] 1 uygun
+[31/37] SPAIN Segunda RFEF - Group 1 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:110, tarixli:37] 0 uygun
+[32/37] SPAIN Tercera RFEF - Group 9 ... [cedvel:18 komanda, qrup:1, xal:18, fixtures:117, tarixli:37] 0 uygun
+[33/37] TANZANIA Ligi Kuu Bara ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:115, tarixli:36] 0 uygun
+[34/37] TURKEY Super Cup ... cedvel yoxdur (kubok/turnir?) - kecildi
+[35/37] UNITED ARAB EMIRATES Pro League U23 ... [cedvel:14 komanda, qrup:1, xal:14, fixtures:35, tarixli:35] 3 uygun
+[36/37] WALES Cymru Premier ... [cedvel:16 komanda, qrup:1, xal:16, fixtures:65, tarixli:38] 0 uygun
+[37/37] WORLD Club Friendly ... cedvel yoxdur (kubok/turnir?) - kecildi
+
+=== NETICE ===
+
+--- 3 / 4 top komanda ile (2027-01-04) ---
+2027-01-04 | BRAZIL Pernambucano - Second stage | 00:00 | Retro - Academica Vitoria
+   -> Retro (9, xal 0, qalib olsa 1): yerler [2,4,1,-] Nautico (2-ci yer, qonaq, 08.01.) | Petrolina (4-ci yer, ev, 11.01.) | Sport Recife (1-ci yer, qonaq, 14.01.)
+
+--- 2 / 4 top komanda ile (2027-01-04) ---
+2027-01-04 | BRAZIL Pernambucano - Second stage | 03:30 | Ibis Sport Club - Maguary
+   -> Maguary (10, xal 0, qalib olsa 1): yerler [4,3,-,-] Petrolina (4-ci yer, ev, 06.01.) | Santa Cruz (3-ci yer, qonaq, 09.01.)
+2027-01-04 | PORTUGAL Liga Portugal 2 |  | Vizela - Leixoes
+   -> Leixoes (12, xal 19, qalib olsa 8-9): yerler [2,3,-,-] Lusitania FC (2-ci yer, ev, 10.01.) | Benfica B (3-ci yer, ev, 16.01.)
+2027-01-04 | SPAIN LaLiga2 |  | Leganes - Celta Vigo B
+   -> Leganes (17, xal 20, qalib olsa 16-17): yerler [4,1,-,-] Eibar (4-ci yer, ev, 10.01.) | Castellon (1-ci yer, qonaq, )
+2027-01-04 | UNITED ARAB EMIRATES Pro League U23 | 16:55 | Shabab Al-Ahli Dubai U23 - Hatta U23
+   -> Hatta U23 (10, xal 14, qalib olsa 6-8): yerler [4,3,-,-] Al Jazira U23 (4-ci yer, ev, 18.01.) | Ajman U23 (3-ci yer, qonaq, 25.01.)
+
+--- 1 / 4 top komanda ile (2027-01-04) ---
+2027-01-04 | BRAZIL Copinha |  | America MG U20 - Ferroviaria U20
+   -> America MG U20 (1, xal 0, qalib olsa 1): yerler [3] Sobradinho U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha |  | Ibrachina U20 - Paysandu PA U20
+   -> Ibrachina U20 (4, xal 0, qalib olsa 1): yerler [3] Brasiliense U20 (3-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Ibrachina U20 - Paysandu PA U20
+   -> Paysandu PA U20 (2, xal 0, qalib olsa 1): yerler [1] Atletico GO U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Nacional SP U20 - Patriotas U20
+   -> Nacional SP U20 (3, xal 0, qalib olsa 1): yerler [2] Sao Bernardo FC U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Nacional SP U20 - Patriotas U20
+   -> Patriotas U20 (4, xal 0, qalib olsa 1): yerler [1] Sport Recife U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Remo U20 - Agua Santa U20
+   -> Remo U20 (2, xal 0, qalib olsa 1): yerler [1] Madureira U20 (1-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha |  | Vila Nova FC U20 - Sao Jose EC U20
+   -> Sao Jose EC U20 (3, xal 0, qalib olsa 1): yerler [1] AC Guaratingueta U20 (1-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha |  | Flamengo SP U20 - Campo Grande U20
+   -> Flamengo SP U20 (2, xal 0, qalib olsa 1): yerler [1] Piracicaba U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Flamengo SP U20 - Campo Grande U20
+   -> Campo Grande U20 (4, xal 0, qalib olsa 1): yerler [3] Ceara U20 (3-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Centro Olimpico U20 - Sampaio Correa FE U20
+   -> Centro Olimpico U20 (4, xal 0, qalib olsa 1): yerler [1] Portuguesa Santista U20 (1-ci yer, ev, 08.01.)
+2027-01-04 | BRAZIL Copinha |  | Centro Olimpico U20 - Sampaio Correa FE U20
+   -> Sampaio Correa FE U20 (3, xal 0, qalib olsa 1): yerler [2] CRB U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Juventude U20 - Fluminense de Feira U20
+   -> Juventude U20 (1, xal 0, qalib olsa 1): yerler [2] Sao Paulo-AP U20 (2-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha |  | Juventude U20 - Fluminense de Feira U20
+   -> Fluminense de Feira U20 (4, xal 0, qalib olsa 1): yerler [3] Sfera U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha |  | Sao-Carlense U20 - Capitao Poco U20
+   -> Capitao Poco U20 (3, xal 0, qalib olsa 1): yerler [1] Sao Paulo U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Terceiro Milenio U20 - Tailandia PA U20
+   -> Terceiro Milenio U20 (3, xal 0, qalib olsa 1): yerler [1] Portuguesa U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha |  | Terceiro Milenio U20 - Tailandia PA U20
+   -> Tailandia PA U20 (4, xal 0, qalib olsa 1): yerler [2] Retro U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 00:15 | America RN U20 - Sertaozinho U20
+   -> Sertaozinho U20 (2, xal 0, qalib olsa 1): yerler [3] Referencia U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 00:15 | Gremio Prudente U20 - Rio Branco ES U20
+   -> Gremio Prudente U20 (4, xal 0, qalib olsa 1): yerler [1] Bangu U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 00:15 | Gremio Prudente U20 - Rio Branco ES U20
+   -> Rio Branco ES U20 (3, xal 0, qalib olsa 1): yerler [2] Chapecoense-SC U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 00:15 | Nautico U20 - Ituano U20
+   -> Ituano U20 (2, xal 0, qalib olsa 1): yerler [3] Comercial FC - Tiete U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 00:45 | Olimpia FC U20 - SE Juventude U20
+   -> Olimpia FC U20 (3, xal 0, qalib olsa 1): yerler [1] RB Bragantino U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 00:45 | Olimpia FC U20 - SE Juventude U20
+   -> SE Juventude U20 (4, xal 0, qalib olsa 1): yerler [2] Goias U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 01:15 | Fortaleza U20 - Mirassol U20
+   -> Mirassol U20 (2, xal 0, qalib olsa 1): yerler [3] Votuporanguense U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 01:15 | Vocem U20 - Fluminense Piaui U20
+   -> Vocem U20 (3, xal 0, qalib olsa 1): yerler [2] CSA U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 01:15 | Vocem U20 - Fluminense Piaui U20
+   -> Fluminense Piaui U20 (4, xal 0, qalib olsa 1): yerler [1] Vitoria U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 01:45 | Comercial U20 - QFC U20
+   -> Comercial U20 (3, xal 0, qalib olsa 1): yerler [2] Capivariano U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 01:45 | Comercial U20 - QFC U20
+   -> QFC U20 (4, xal 0, qalib olsa 1): yerler [1] Botafogo U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 02:00 | I9 Futebol Clube U20 - Uniao ABC U20
+   -> I9 Futebol Clube U20 (4, xal 0, qalib olsa 1): yerler [2] Botafogo SP U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 02:00 | I9 Futebol Clube U20 - Uniao ABC U20
+   -> Uniao ABC U20 (3, xal 0, qalib olsa 1): yerler [1] Coritiba U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 02:00 | Santos U20 - Itabaiana U20
+   -> Itabaiana U20 (2, xal 0, qalib olsa 1): yerler [3] Uniao Sao Joao U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 03:00 | Goias U20 - RB Bragantino U20
+   -> RB Bragantino U20 (1, xal 0, qalib olsa 1): yerler [3] Olimpia FC U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 04:00 | Botafogo U20 - Capivariano U20
+   -> Capivariano U20 (2, xal 0, qalib olsa 1): yerler [3] Comercial U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 04:15 | Uniao Sao Joao U20 - Porto Vitoria U20
+   -> Uniao Sao Joao U20 (3, xal 0, qalib olsa 1): yerler [2] Itabaiana U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 04:15 | Uniao Sao Joao U20 - Porto Vitoria U20
+   -> Porto Vitoria U20 (4, xal 0, qalib olsa 1): yerler [1] Santos U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | AC Guaratingueta U20 - Rio Grande RN U20
+   -> AC Guaratingueta U20 (1, xal 0, qalib olsa 1): yerler [3] Sao Jose EC U20 (3-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | AC Guaratingueta U20 - Rio Grande RN U20
+   -> Rio Grande RN U20 (4, xal 0, qalib olsa 1): yerler [2] Vila Nova FC U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Atletico GO U20 - Brasiliense U20
+   -> Atletico GO U20 (1, xal 0, qalib olsa 1): yerler [2] Paysandu PA U20 (2-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Cosmopolitano Sports U20 - Madureira U20
+   -> Cosmopolitano Sports U20 (4, xal 0, qalib olsa 1): yerler [3] Agua Santa U20 (3-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Cosmopolitano Sports U20 - Madureira U20
+   -> Madureira U20 (1, xal 0, qalib olsa 1): yerler [2] Remo U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Itaquaquecetuba U20 - Sobradinho U20
+   -> Itaquaquecetuba U20 (4, xal 0, qalib olsa 1): yerler [2] Ferroviaria U20 (2-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Itaquaquecetuba U20 - Sobradinho U20
+   -> Sobradinho U20 (3, xal 0, qalib olsa 1): yerler [1] America MG U20 (1-ci yer, ev, )
+2027-01-04 | BRAZIL Copinha | 15:45 | Sport Recife U20 - Sao Bernardo FC U20
+   -> Sao Bernardo FC U20 (2, xal 0, qalib olsa 1): yerler [3] Nacional SP U20 (3-ci yer, qonaq, )
+2027-01-04 | BRAZIL Copinha | 21:15 | Ceara U20 - Piracicaba U20
+   -> Piracicaba U20 (1, xal 0, qalib olsa 1): yerler [2] Flamengo SP U20 (2-ci yer, qonaq, )
+2027-01-04 | BRAZIL Pernambucano - Second stage | 00:00 | Retro - Academica Vitoria
+   -> Academica Vitoria (6, xal 0, qalib olsa 1): yerler [1,-,-,-] Sport Recife (1-ci yer, ev, 08.01.)
+2027-01-04 | BRAZIL Pernambucano - Second stage | 01:15 | Nautico - Central SC
+   -> Central SC (5, xal 0, qalib olsa 1): yerler [3,-,-,-] Santa Cruz (3-ci yer, ev, 07.01.)
+2027-01-04 | CYPRUS Cyprus League |  | Aris - Krasava
+   -> Krasava (12, xal 11, qalib olsa 10): yerler [2,-,-,-] Omonia (2-ci yer, ev, 10.01.)
+2027-01-04 | EGYPT Division 2 A |  | El Ismaily - El Mansoura
+   -> El Ismaily (18, xal 15, qalib olsa 18): yerler [1,-,-,-] Masar (1-ci yer, qonaq, 08.01.)
+2027-01-04 | INDIA IFL |  | Nagaland United - Rajasthan United
+   -> Rajasthan United (8, xal 7, qalib olsa 7): yerler [2,-,-,-] Nagaland United (2-ci yer, ev, 20.01.)
+2027-01-04 | ISRAEL Leumit League |  | Kiryat Yam - Hapoel Kfar Shalem
+   -> Hapoel Kfar Shalem (3, xal 33, qalib olsa 3): yerler [2,-,-,-] SC Ashdod (2-ci yer, ev, 11.01.)
+2027-01-04 | ISRAEL Leumit League |  | MS Kafr Qasim - H. Ironi Rishon
+   -> H. Ironi Rishon (8, xal 28, qalib olsa 5-6): yerler [1,-,-,-] Bnei Yehuda (1-ci yer, ev, 08.01.)
+2027-01-04 | ISRAEL Leumit League |  | SC Ashdod - Maccabi Bnei Raina
+   -> SC Ashdod (2, xal 39, qalib olsa 2): yerler [3,-,-,-] Hapoel Kfar Shalem (3-ci yer, qonaq, 11.01.)
+2027-01-04 | ISRAEL Ligat ha'Al |  | Hapoel Tel Aviv - Maccabi Tel Aviv
+   -> Maccabi Tel Aviv (1, xal 40, qalib olsa 1): yerler [3,-,-,-] Netanya (3-ci yer, ev, 10.01.)
+2027-01-04 | ITALY Serie C - Group C |  | Barletta - Casertana
+   -> Barletta (11, xal 24, qalib olsa 8-9): yerler [3,-,-,-] Bari (3-ci yer, qonaq, 10.01.)
+2027-01-04 | MALAYSIA Super League |  | Star City - Sabah
+   -> Star City (7, xal 13, qalib olsa 6): yerler [2,-,-,-] Selangor (2-ci yer, ev, 10.01.)
+2027-01-04 | PORTUGAL Liga 3 |  | Mafra - Oliveirense
+   -> Mafra (4, xal 21, qalib olsa 2-3): yerler [1,-,-,-] Os Belenenses (1-ci yer, qonaq, 09.01.)
+2027-01-04 | SPAIN Primera RFEF - Group 1 |  | Ath Bilbao B - Lugo
+   -> Ath Bilbao B (3, xal 29, qalib olsa 2-3): yerler [2,-,-,-] UD Logrones (2-ci yer, qonaq, 09.01.)
+2027-01-04 | UNITED ARAB EMIRATES Pro League U23 | 16:55 | Al Sharjah U23 - Bani Yas U23
+   -> Bani Yas U23 (13, xal 7, qalib olsa 13): yerler [1,-,-,-] Al Ain U23 (1-ci yer, ev, 18.01.)
+2027-01-04 | UNITED ARAB EMIRATES Pro League U23 | 16:55 | Ittihad Kalba U23 - Khorfakkan U23
+   -> Khorfakkan U23 (14, xal 4, qalib olsa 13-14): yerler [2,-,-,-] Shabab Al-Ahli Dubai U23 (2-ci yer, ev, 18.01.)
+
+Cemi 63 uygun. Fayl: top_reqib_2027-01-04.csv
+
+Cemi vaxt: 1.9 deqiqe
+Yoxlanacaq setir: 127
 [diaq] https://www.flashscore.com/match/football/coastal-union-8vCT7K7l/mbeya-city-6o8pEMUK/?mid=4Q3xqHSs
-   wrapper='-' status='' start='01.01.2027 17:00'
-   -> {'start_time': '17:00', 'status': '', 'ft': '', 'ht': '', 'done': False}
-Bitmis oyun neticesi tapildi: 0 / 1 sehife. Yenilenen fayl: 1
+   wrapper='2-0' status='Finished' start='01.01.2027 17:00'
+   -> {'start_time': '17:00', 'status': 'Finished', 'ft': '2-0', 'ht': '1-0', 'done': True}
+[diaq] https://www.flashscore.com/match/football/adelaide-utd-4AZ2ueHm/auckland-fc-2J7jacL6/?mid=4Ygb8XE5
+   wrapper='1-2' status='Finished' start='01.01.2027 08:00'
+   -> {'start_time': '08:00', 'status': 'Finished', 'ft': '1-2', 'ht': '0-1', 'done': True}
+[diaq] https://www.flashscore.com/match/football/al-entesar-bgvBG1zU/al-shoalah-Sbr8wviP/?mid=UByinfhR
+   wrapper='2-0' status='Finished' start='01.01.2027 16:15'
+   -> {'start_time': '16:15', 'status': 'Finished', 'ft': '2-0', 'ht': '0-0', 'done': True}
+Bitmis oyun neticesi tapildi: 26 / 117 sehife. Yenilenen fayl: 3
